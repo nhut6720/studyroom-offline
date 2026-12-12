@@ -41,8 +41,8 @@ html body dialog .mode-cards.exam-mode-picker, .android dialog .mode-cards.exam-
 }
 
 .reader-spread img { display:block; width:100%; height:auto; }
-.reader-spread { max-width:1800px; margin:auto; }
+.reader-spread { max-width:1800px; margin:auto; display:grid; gap:14px; }
 .reader-spread .comments-panel { margin:0; }
-@media(min-width:650px){.reader-spread:has(.comments-panel){display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;}}
+@media(min-width:650px){.reader-spread:has(.comments-panel){display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;gap:16px;}}
 
 .practice-streak{display:inline-flex;align-items:center;white-space:nowrap;flex:none;padding:4px 8px;border-radius:12px;background:#fff1cf;color:#714100;font-size:12px;font-weight:700}
