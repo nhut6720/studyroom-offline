@@ -195,3 +195,28 @@ html[data-theme="dark"] .floating-hint-bar{background:#1c2b25;border-color:#2a3e
 html[data-theme="dark"] .floating-hint-title{color:#5fd1a5}
 html[data-theme="dark"] .hint-toggle-btn.is-on{background:#173a27;border-color:#2e7d52;color:#84e6ad}
 html[data-theme="dark"] .hint-toggle-btn.is-off{background:#1c2521;border-color:#2a3832;color:#95a69d}
+
+/* Starred questions */
+.nav-grid button.starred::before{content:'★';position:absolute;top:0;left:3px;color:#e2a72e;font-size:11px;line-height:1}
+.question-tools{display:inline-flex;align-items:center;gap:6px}
+.star-button{padding:6px;display:inline-grid;place-items:center;color:#9a8970;background:transparent;border:1px solid transparent;border-radius:8px;min-height:34px;min-width:34px}
+.star-button:hover:not(:disabled),.star-button.active{color:#dfa72d;background:#fff5d9;border-color:#efd495}
+.star-button.active .icon,.starred-library-icon .icon{fill:currentColor}
+.star-review-button{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;margin:0 0 14px;color:#ad7920;background:#fffaf0;border-color:#ecd7a5;font-size:12px}
+.star-review-button .icon{width:15px;height:15px;fill:currentColor}
+.starred-question-list{max-height:280px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:12px 0}
+.starred-question-list button{display:flex;align-items:center;gap:6px;text-align:left;padding:8px;font-size:12px}
+.starred-question-list .icon{width:14px;height:14px;color:#dfa72d;fill:currentColor;flex-shrink:0}
+.starred-library-card{width:100%;display:flex;align-items:center;gap:16px;padding:18px 22px;margin:0 0 28px;text-align:left;background:#fffaf0;border:1px solid #e8d5a7;border-radius:14px}
+.starred-library-card:hover:not(:disabled){background:#fff3d5;border-color:#dec078}
+.starred-library-card>span:nth-child(2){display:grid;gap:4px;flex:1}
+.starred-library-card strong{font-size:16px}
+.starred-library-card small{color:var(--muted);font-size:12px}
+.starred-library-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:#fae8b7;color:#bd8220;flex-shrink:0}
+
+html[data-theme="dark"] .starred-library-card{background:#2a251b;border-color:#6a552c}
+html[data-theme="dark"] .starred-library-card:hover:not(:disabled){background:#382e1c;border-color:#8c6e35}
+html[data-theme="dark"] .starred-library-icon{background:#47391c;color:#f5c451}
+html[data-theme="dark"] .star-button{color:#a89b84}
+html[data-theme="dark"] .star-button:hover:not(:disabled),html[data-theme="dark"] .star-button.active{background:#4b3b1b;border-color:#7a5e27;color:#f6c453}
+html[data-theme="dark"] .star-review-button{background:#2a2418;border-color:#6a552c;color:#f5c451}
