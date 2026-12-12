@@ -1,0 +1,48 @@
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.android:not(.tv) .session-page{height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+.android:not(.tv) .phone-floating{bottom:calc(10px + env(safe-area-inset-bottom));max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 16px)}
+@media(orientation:portrait){.android:not(.tv) .phone-floating{gap:4px!important}.android:not(.tv) .phone-floating .options{gap:4px}.android:not(.tv) .phone-floating button,.android:not(.tv) .phone-floating #checkAnswer{width:40px!important;min-width:40px!important;max-width:40px!important;flex-basis:40px!important}}
+
+/* Mobile overlays follow the selected theme; source question images retain their colors. */
+html[data-theme="dark"].android body,html[data-theme="dark"] .session-page{background:#101a19;color:#dce9e3}
+html[data-theme="dark"].android .session-header,html[data-theme="dark"].android .phone-menu,html[data-theme="dark"].android .session-navigation{background:#182825;color:#dce9e3;border-color:#344d45}
+html[data-theme="dark"].android .phone-floating button,html[data-theme="dark"].android .phone-floating #checkAnswer{color:#b9f5d8;text-shadow:0 1px 2px #102019;background-color:rgba(23,70,54,.18)}
+html[data-theme="dark"].android .phone-feedback{background:rgba(39,31,27,.98);color:#f2e5dc}html[data-theme="dark"].android .phone-feedback .answer-feedback{color:#f2e5dc}
+@media(max-width:720px){.sidebar nav{flex-wrap:wrap}.sidebar .nav-btn{font-size:11px;padding:8px}}
+
+.study-reader{height:100dvh;display:flex;flex-direction:column;background:#eef3ef;color:#24352f;overflow:hidden}.reader-header{display:flex;align-items:center;gap:12px;padding:8px 14px;background:#fff;border-bottom:1px solid #dbe4dc;flex:none}.reader-header strong{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.reader-header span{white-space:nowrap;font-size:13px}.reader-header button,.reader-header select{padding:7px 10px;min-height:36px}.reader-content{flex:1;min-height:0;overflow:auto;padding:12px 12px 85px;overscroll-behavior:contain}.reader-content>img{display:block;width:100%;height:auto;max-width:1800px;margin:0 auto;background:white}.reader-controls{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:5px;border-radius:18px;background:rgba(255,255,255,.65);backdrop-filter:blur(3px);border:1px solid #ffffffaa;box-shadow:0 3px 16px #183a2922}.reader-controls button{width:52px;height:48px;padding:0;font-size:27px;background:rgba(255,255,255,.35)}.reader-controls span{font-weight:700;font-size:14px;min-width:35px;text-align:center}html[data-theme="dark"] .study-reader{background:#101a19;color:#dce9e3}html[data-theme="dark"] .reader-header{background:#182825;border-color:#344d45}html[data-theme="dark"] .reader-controls{background:rgba(24,40,37,.7)}
+@media(max-width:700px){.reader-header{gap:6px;padding:5px 8px}.reader-header strong{display:none}.reader-header span{flex:1}.reader-content{padding:5px 5px 80px}}
+
+dialog:has(.exam-mode-picker) { width: min(780px, calc(100vw - 24px)); }
+html body dialog .mode-cards.exam-mode-picker, .android dialog .mode-cards.exam-mode-picker { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.exam-mode-picker .mode-card { min-width: 0; align-content: start; }
+@media (max-width: 550px) {
+  html body dialog .mode-cards.exam-mode-picker, .android dialog .mode-cards.exam-mode-picker { gap: 5px; }
+  .exam-mode-picker .mode-card { padding: 12px 3px; justify-items: center; text-align: center; }
+  .exam-mode-picker .mode-card strong { font-size: 13px; }
+  .exam-mode-picker .mode-card small { display: none; }
+}
+
+.android:not(.tv) dialog { max-height: 92vh; max-height: 92dvh; overscroll-behavior: contain; }
+.android:not(.tv) .phone-floating { bottom: max(5px, env(safe-area-inset-bottom)); }
+
+.studyroom-logo { width: 36px; height: 36px; border-radius: 9px; }
+@media (orientation: landscape) and (max-height: 540px) {
+  .android:not(.tv) dialog .exam-mode-picker { margin: 10px 0; gap: 8px; }
+  .android:not(.tv) .exam-mode-picker .mode-card { padding: 10px; gap: 4px; }
+  .android:not(.tv) .reader-header { padding-block: 3px; }
+  .android:not(.tv) .reader-controls { bottom: max(4px, env(safe-area-inset-bottom)); }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .android:not(.tv) .hero { display: none; }
+  .android:not(.tv) .topbar { height: 42px; min-height: 0; }
+  .android:not(.tv) .content { padding: 14px 18px; }
+  .android:not(.tv) .page-heading { margin-bottom: 12px; }
+}
+
+.reader-spread img { display:block; width:100%; height:auto; }
+.reader-spread { max-width:1800px; margin:auto; }
+.reader-spread .comments-panel { margin:0; }
+@media(min-width:650px){.reader-spread:has(.comments-panel){display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;}}
+
+.practice-streak{display:inline-flex;align-items:center;white-space:nowrap;flex:none;padding:4px 8px;border-radius:12px;background:#fff1cf;color:#714100;font-size:12px;font-weight:700}

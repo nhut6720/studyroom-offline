@@ -1,0 +1,107 @@
+/* Native app: touch targets, phone reading order, explicit TV mode independent of pixels/inches. */
+.android #exportPair,.android #exportDownload,.android #onlineScores,.android #settingEndpoint,.android #settingSync{display:none!important}
+.android .sidebar-footer{padding-bottom:55px}
+.android button,.android select{min-height:44px}
+
+.android .session-layout{padding-bottom:64px}
+.android :focus-visible,.tv :focus{outline:3px solid #edac26!important;outline-offset:3px;box-shadow:0 0 0 6px #edac2626}
+.android .question-image img{max-width:none}
+@media(max-width:700px){
+ .android:not(.tv) .session-layout{display:flex;flex-direction:column;padding:12px 10px 70px;gap:14px}
+ .android:not(.tv) .session-main{order:0}.android:not(.tv) .session-side{order:1;display:flex;width:100%}.android:not(.tv) .session-navigation{order:2;position:static;width:100%;max-height:none}
+ .android:not(.tv) .session-header{padding:12px;gap:10px;flex-wrap:wrap;position:static}
+ .android:not(.tv) .session-title h1{font-size:14px}.android:not(.tv) .session-title{flex:1}.android:not(.tv) .session-header>.row{width:100%;justify-content:space-between}
+ .android:not(.tv) .session-header button{padding:8px 12px}.android:not(.tv) .clock{font-size:20px}
+ .android:not(.tv) .question-image{min-height:0;max-height:none;padding:10px 5px}
+ .android:not(.tv) .question-image.zoom{max-height:65vh}
+ .android:not(.tv) .question-bar{padding:12px;gap:6px;flex-wrap:wrap}
+ .android:not(.tv) .session-footer>.small{display:none}.android:not(.tv) .options{grid-template-columns:1fr 1fr}
+ .android:not(.tv) .option{min-height:54px;font-size:15px}.android:not(.tv) .side-panel{padding:16px}
+ .android:not(.tv) .nav-grid{grid-template-columns:repeat(6,1fr)}.android:not(.tv) .nav-grid button{font-size:14px}
+ .android:not(.tv) dialog{padding:22px 18px}.android:not(.tv) .mode-cards{grid-template-columns:1fr}.android:not(.tv) .kbd-hints{display:none}
+}
+.tv{font-size:18px}.tv body{padding:12px 20px 40px;background:#f1f4f1}
+.tv .shell{grid-template-columns:200px minmax(0,1fr)}.tv .sidebar{padding:24px 16px;height:calc(100vh - 52px)}.tv .sidebar-footer{font-size:14px}
+.tv .content{max-width:none;padding:24px}.tv .topbar{height:64px;padding:0 24px}.tv .hero{display:none}.tv .cards{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.tv .page-heading h1{font-size:30px}.tv .page-heading p,.tv .exam-body p,.tv .exam-body h3,.tv .subject-card p{font-size:16px}
+.tv button,.tv input,.tv select{font-size:17px;min-height:44px}.tv .small,.tv .badge,.tv .text-btn,.tv .eyebrow{font-size:14px}
+.tv .session-layout{max-width:none;width:100%;display:grid;grid-template-columns:180px minmax(0,1fr) 160px;gap:16px;padding:18px 0 60px}
+.tv .session-side{order:0;display:flex}.tv .session-main{order:1}.tv .session-navigation{order:2;position:sticky;top:12px;max-height:calc(100vh - 100px);overflow:auto;grid-column:auto}
+.tv .session-header{padding:12px 16px;gap:12px}.tv .session-title h1{font-size:17px}.tv .session-title p{font-size:13px}.tv .session-header button{font-size:16px;padding:8px 12px}
+.tv .side-panel{padding:12px}.tv .side-panel h3{font-size:16px}.tv .option{padding:8px;min-height:48px;font-size:16px}.tv .option .key{font-size:16px;opacity:1;color:#17664e}
+.tv .option .letter{width:26px;height:26px}.tv .nav-grid{grid-template-columns:repeat(4,1fr);gap:7px}.tv .nav-grid button{font-size:15px;min-height:36px;padding:6px 0}
+.tv .question-bar{padding:12px}.tv .question-bar strong{font-size:20px}.tv .question-image{padding:12px;min-height:200px;max-height:70vh}.tv .question-image img{width:100%;max-width:none}.tv .question-image.zoom img{width:150%}
+.tv .session-footer>.small,.tv .kbd-hints{display:none}.tv .session-footer button{font-size:16px}.tv .session-summary{font-size:14px}.tv .session-filter{font-size:14px;padding:8px}
+.tv dialog{width:min(780px,90vw);padding:28px}.tv dialog p,.tv .mode-card small,.tv .check-label{font-size:17px}
+@media(min-width:1400px){.tv .session-layout{grid-template-columns:250px minmax(0,1fr) 220px;gap:24px}.tv .option,.tv button,.tv select{font-size:21px;min-height:52px}.tv .nav-grid{grid-template-columns:repeat(5,1fr)}.tv .question-image{max-height:78vh}.tv .session-title h1{font-size:24px}}
+
+
+
+/* Phone: one fixed study viewport, with navigation and secondary controls in sheets. */
+.android:not(.tv):has(.session-page){overflow:hidden}
+.android:not(.tv) .session-page{height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.android:not(.tv) .session-header{flex:none;min-height:48px;padding:6px 10px;display:flex;flex-wrap:nowrap;gap:8px}
+.android:not(.tv) .session-title{min-width:0;flex:1}.android:not(.tv) .session-title h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;margin:0}.android:not(.tv) .session-title p{display:none}
+.android:not(.tv) .session-header button{min-height:36px;padding:6px 10px;font-size:12px}.android:not(.tv) .clock{font-size:15px}
+.android:not(.tv) .session-layout{flex:1;min-height:0;width:100%;padding:6px;gap:6px;display:flex;flex-direction:column;overflow:hidden}
+.android:not(.tv) .session-main{order:0;flex:1;min-height:0;width:100%;overflow:auto;gap:6px}
+.android:not(.tv) .session-side{order:1;flex:none;display:block;width:100%}
+.android:not(.tv) .session-side .side-panel{padding:8px;border-radius:10px}.android:not(.tv) .options{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.android:not(.tv) .option{padding:6px 10px;min-height:42px;font-size:14px}.android:not(.tv) #checkAnswer{margin-top:6px!important;min-height:38px;padding:7px}
+.android:not(.tv) .question-bar{padding:7px 10px;min-height:40px}.android:not(.tv) .question-bar strong{font-size:15px}.android:not(.tv) .question-bar .small{font-size:11px}
+.android:not(.tv) .question-image{padding:6px;min-height:0;max-height:none}.android:not(.tv) .question-image.zoom{max-height:none}
+.android:not(.tv) .session-footer{gap:5px;margin-top:6px}.android:not(.tv) .session-footer button{min-height:34px;padding:5px 10px;font-size:12px}
+.android:not(.tv) .phone-sheet{display:none;position:fixed;inset:auto 6px 6px;z-index:40;max-height:78dvh;width:auto;overflow:auto;padding:16px;background:#fff;border:1px solid #c3d3c7;border-radius:16px;box-shadow:0 -16px 80px #102b3566}
+.android:not(.tv) .phone-sheet.open{display:block}.android:not(.tv) .phone-menu>button{margin:8px 6px 8px 0}.android:not(.tv) .phone-sheet .sheet-close{min-height:36px;padding:6px 12px;margin-bottom:12px}
+.android:not(.tv) .phone-sheet .nav-grid{grid-template-columns:repeat(6,1fr)}
+
+/* Compact answer rail on the left of the phone question. */
+.android:not(.tv) .session-layout{display:grid;grid-template-columns:52px minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:start}
+.android:not(.tv) .session-side{grid-column:1;grid-row:1;width:52px;min-width:0;overflow:auto;max-height:100%;order:0}
+.android:not(.tv) .session-main{grid-column:2;grid-row:1;width:100%;height:100%;min-width:0;order:1}
+.android:not(.tv) .session-side .side-panel{padding:4px;border-radius:9px}
+.android:not(.tv) .options{grid-template-columns:1fr;gap:6px}
+.android:not(.tv) .option{min-height:44px;padding:4px;justify-content:center;gap:0}
+.android:not(.tv) .option .letter{width:32px;height:32px;font-size:16px}
+.android:not(.tv) #checkAnswer{font-size:22px;min-height:44px;padding:4px}
+.android:not(.tv) .session-footer>.small{display:none}
+
+/* Reading canvas with permanent thumb controls; review details open separately. */
+.android:not(.tv) .session-layout{padding-bottom:58px;align-items:stretch}
+.android:not(.tv) .session-main{overflow:hidden;display:flex;min-height:0}
+.android:not(.tv) .question-panel{flex:1;min-height:0;display:flex;flex-direction:column}
+.android:not(.tv) .question-image{flex:1;min-height:0;height:100%;overflow:auto;display:flex;align-items:flex-start;padding:4px;overflow-anchor:none}
+.android:not(.tv) .question-image:not(.zoom) img{width:100%;height:100%;max-height:100%;object-fit:contain;object-position:center top;margin:0}
+.android:not(.tv) .question-image.zoom{display:block}.android:not(.tv) .question-image.zoom img{width:150%;height:auto;max-height:none}
+.android:not(.tv) .phone-floating{position:fixed;right:10px;bottom:8px;z-index:25;display:flex;align-items:center;gap:8px}
+.android:not(.tv) .phone-floating button,.android:not(.tv) .phone-floating #checkAnswer{width:46px;height:44px;min-height:44px;margin:0!important;padding:4px;font-size:24px;border-radius:13px;box-shadow:0 2px 8px #18342533}
+.android:not(.tv) .phone-q-label{font-size:13px;font-weight:700;white-space:nowrap}.android:not(.tv) .phone-result{font-size:10px;padding:6px 2px;margin-top:8px;width:100%;overflow-wrap:anywhere;line-height:1.4}
+.android:not(.tv) .phone-feedback .answer-feedback{padding:12px;margin-top:10px}.android:not(.tv) .result-banner{flex:none;padding:8px}.android:not(.tv) .result-banner p{margin:2px 0}
+@media(orientation:landscape){.android:not(.tv) .session-header{min-height:38px;padding:2px 8px}.android:not(.tv) .session-header button{min-height:32px;padding:3px 8px}.android:not(.tv) .session-layout{padding-top:3px;padding-bottom:50px}.android:not(.tv) .options{gap:3px}.android:not(.tv) .option{min-height:36px}.android:not(.tv) .phone-floating button{height:40px;min-height:40px}}
+
+/* Glass controls float over the reading surface. */
+.android:not(.tv) .session-layout{grid-template-columns:minmax(0,1fr);padding-bottom:5px}
+.android:not(.tv) .session-main{grid-column:1}.android:not(.tv) .session-side{display:none}
+.android:not(.tv) .phone-floating{left:10px;right:10px;bottom:10px;justify-content:center;gap:9px;pointer-events:none}
+.android:not(.tv) .phone-floating .options{display:flex;gap:9px;pointer-events:auto}
+.android:not(.tv) .phone-floating button,.android:not(.tv) .phone-floating #checkAnswer{pointer-events:auto;flex:none;width:54px;height:54px;min-height:54px;border-radius:16px;background:rgba(235,247,242,.58);color:#174f40;border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);box-shadow:0 3px 14px #143d352b;font-size:25px}
+.android:not(.tv) .phone-floating .option .letter{background:transparent;width:auto;height:auto;font-size:21px}
+.android:not(.tv) .phone-floating .option.selected{background:rgba(88,170,137,.63);border-color:#17664e}
+.android:not(.tv) .phone-floating .option.correct{background:rgba(133,210,158,.7)}.android:not(.tv) .phone-floating .option.wrong{background:rgba(245,168,154,.7)}
+.android:not(.tv) .phone-floating #checkAnswer{background:rgba(23,102,78,.68);color:white;font-size:30px}
+.android:not(.tv) .phone-floating button:disabled{opacity:.75}
+.android:not(.tv) .phone-feedback{inset:12% 8% 12%;max-height:none;padding:18px;z-index:45;background:rgba(255,248,243,.97)}
+.android:not(.tv) .phone-feedback .answer-feedback{border:0;background:transparent;padding:18px 4px;font-size:20px}.android:not(.tv) .phone-feedback .answer-feedback h3{font-size:23px}.android:not(.tv) .phone-feedback .answer-feedback p{font-size:19px;line-height:1.5}
+.android:not(.tv) .feedback-close{float:right;width:44px;height:44px;font-size:30px;padding:0;border-radius:50%}
+.phone-correct-toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;display:grid;justify-items:center;gap:10px;background:rgba(225,248,233,.94);color:#17664e;padding:24px 44px;border:1px solid #8dbda4;border-radius:22px;box-shadow:0 12px 50px #123b3333;pointer-events:none;font-size:23px}.phone-correct-toast strong{font-size:46px}
+@media(max-width:600px) and (orientation:portrait){.android:not(.tv) .phone-floating{gap:5px;flex-wrap:wrap}.android:not(.tv) .phone-floating .options{gap:5px}.android:not(.tv) .phone-floating button,.android:not(.tv) .phone-floating #checkAnswer{width:44px;height:48px;min-height:48px}.android:not(.tv) .phone-feedback{inset:8% 4% 12%}}
+
+/* One landscape row. Override the original check button's inline width:100%. */
+.android:not(.tv) .phone-floating{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 16px);flex-flow:row nowrap!important;gap:8px;bottom:9px}
+.android:not(.tv) .phone-floating .options{display:flex;flex-flow:row nowrap;flex:0 0 auto;gap:8px;width:auto}
+.android:not(.tv) .phone-floating button,.android:not(.tv) .phone-floating #checkAnswer{width:54px!important;max-width:54px!important;min-width:54px!important;flex:0 0 54px!important;height:54px!important;min-height:54px!important;margin:0!important;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(222,243,239,.07));color:#174f40;border:1px solid rgba(255,255,255,.76);backdrop-filter:blur(1px) saturate(125%);-webkit-backdrop-filter:blur(1px) saturate(125%);box-shadow:inset 1px 1px 1px rgba(255,255,255,.9),inset -1px -1px 2px rgba(55,113,99,.16),0 3px 9px rgba(22,70,58,.16);text-shadow:0 1px 2px white;position:relative;overflow:hidden}
+.android:not(.tv) .phone-floating button::after{content:'';position:absolute;inset:1px;border-radius:inherit;pointer-events:none;border-top:1px solid rgba(255,255,255,.8);background:linear-gradient(130deg,rgba(255,255,255,.19),transparent 42%,transparent 70%,rgba(255,255,255,.12))}
+.android:not(.tv) .phone-floating .option.selected{background:rgba(51,151,110,.22);border-color:rgba(23,102,78,.75)}
+.android:not(.tv) .phone-floating #checkAnswer{background:rgba(42,140,103,.16);color:#12573e;text-shadow:0 1px 2px #fff;font-size:30px}
+.android:not(.tv) .phone-floating .option.correct{background:rgba(66,178,110,.22)}.android:not(.tv) .phone-floating .option.wrong{background:rgba(226,108,88,.22)}
+@media(max-width:620px){.android:not(.tv) .phone-floating,.android:not(.tv) .phone-floating .options{gap:5px}.android:not(.tv) .phone-floating button,.android:not(.tv) .phone-floating #checkAnswer{width:44px!important;max-width:44px!important;min-width:44px!important;flex-basis:44px!important;height:48px!important;min-height:48px!important}}
