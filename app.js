@@ -118,7 +118,8 @@
   }
   async function toggleSound(){settings.sound=settings.sound===false;if(!embedded)await put('settings',{...settings,id:'preferences'}).catch(()=>{});else try{localStorage.setItem('studyroom-portable-sound',settings.sound?'1':'0');}catch{}renderSession();notify(settings.sound?'Đã bật tiếng ting khi trả lời đúng.':'Đã tắt âm thanh.');}
   async function toggleAutoNext(){settings.autoNext=settings.autoNext===false;if(!settings.autoNext)clearTimeout(autoTimer);if(!embedded)await put('settings',{...settings,id:'preferences'}).catch(()=>{});else try{localStorage.setItem('studyroom-portable-autonext',settings.autoNext?'1':'0');}catch{}renderSession();notify(settings.autoNext?'Đã bật tự chuyển câu khi trả lời đúng.':'Đã tắt tự chuyển câu để đọc gợi ý học thuộc.');}
-  async function loadHints(){if(embedded)return;try{const r=await fetch('ite-hints.json');if(!r.ok)return;const d=await r.json();if(d&&typeof d==='object')iteHints={byId:d.byId||{},bySource:d.bySource||{},byExamIndex:d.byExamIndex||{}};}catch{}}
+  async function loadHints(){if(embedded)return;try{const r=await fetch('ite-hints.json');if(!r.ok)return;const d=await r.json();if(d&&typeof d==='object'){iteHints={byId:d.byId||{},bySource:d.bySource||{},byExamIndex:d.byExamIndex||{}};for(const exam of exams)if(applyHintAnswers(exam)&&!exam.remote&&db)put('exams',exam).catch(()=>{});}}catch{}}
+  function applyHintAnswers(exam){if(!exam||!Array.isArray(exam.questions))return false;let changed=false;for(const q of exam.questions){if(q.answer)continue;const h=resolveHint(exam,q),ans=h?.ans?C.letters(h.ans):null;if(!ans)continue;q.answer=ans;q.answerMethod='manifest';q.community={...q.community,status:'provided',verified:false};if(ans.length>1)q.type='multi';for(const a of ans)if(Array.isArray(q.options)&&!q.options.includes(a))q.options.push(a);if(!q.explanation)q.explanation='Đáp án bổ sung từ ngân hàng 395 câu ITE Học Vui.';changed=true;}if(changed)exam.unknown=exam.questions.filter(q=>!q.answer).length;return changed;}
   function resolveHint(exam,q){if(!q)return null;if(q.hint&&(q.hint.kwEn||q.hint.why||q.hint.tip))return q.hint;if(q.id&&iteHints.byId[String(q.id)])return iteHints.byId[String(q.id)];if(q.source&&iteHints.bySource[q.source])return iteHints.bySource[q.source];const srcExam=q.sourceExamId?exams.find(x=>x.id===q.sourceExamId):exam;const qIdx=q.sourceQuestionIndex||q.index;if(srcExam?.source&&iteHints.byExamIndex[srcExam.source+'|'+qIdx])return iteHints.byExamIndex[srcExam.source+'|'+qIdx];return null;}
   function starIdentity(exam,q){return {examId:q.sourceExamId||exam.id,questionIndex:q.sourceQuestionIndex||q.index};}
   function starKey(examId,questionIndex){return JSON.stringify([examId,Number(questionIndex)]);}
@@ -412,6 +413,7 @@
         const metadata=await catalogJSON(exam.remote+'/'+exam.fingerprint+'.json');
         if(!modal.open||!picker?.isConnected)return;
         exam.questions=metadata.questions;
+        applyHintAnswers(exam);
       }catch{notify('Chưa mở được đề trực tuyến. Hãy kiểm tra kết nối và thử lại.');return;}
       finally{if(picker)picker.inert=false;}
     }
