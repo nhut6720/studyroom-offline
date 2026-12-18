@@ -133,3 +133,12 @@ Không commit toàn bộ thư mục `Studyroom-Public` hoặc thư mục đề g
 ## 9. Dữ liệu nhạy cảm và an toàn repo
 
 Trước khi push, rà soát không đưa vào repo: Firebase service-account JSON, private key, `.env`, ZIP đề, thư mục đề đầy đủ hoặc dữ liệu cá nhân. Firebase web config và Supabase publishable key không phải secret; bảo vệ dữ liệu bằng Rules/RLS. `.vercel/` được bỏ qua bởi Git.
+
+## Studyroom Web 1.7
+
+- Trong từng môn, chọn **Tạo đề ngẫu nhiên** và đánh dấu đề nguồn. Bộ đề được lưu trong IndexedDB, tham chiếu ảnh gốc. Giữ lại các đề cục bộ dùng làm nguồn. Trùng ảnh được loại theo mã băm hoặc liên kết, chưa so khớp ngữ nghĩa.
+- Đảo câu dùng thứ tự riêng của từng lượt. Đảo lựa chọn dùng Tesseract trên máy, lưu lựa chọn theo chữ cái gốc. Khi xem lại, ảnh và đáp án đều ở thứ tự gốc. OCR chưa chắc chắn sẽ giữ nguyên ảnh.
+- Các bảng Supabase dùng chung gồm question_records, question_overrides, ai_answers, question_notes, study_history. Đề gốc trực tuyến dùng SHA-256 của source khi có. Đề sao và đề ngẫu nhiên giữ liên kết về câu gốc.
+- Đồng bộ ghi chú cần bật ở Cài đặt. Hệ thống dùng biệt danh, không xác thực danh tính. Không ghi thông tin nhạy cảm. Mật khẩu sửa đáp án kiểm tra phía trình duyệt, không thay thế phân quyền máy chủ.
+- API Vercel dùng GEMINI_API_KEY và tùy chọn GEMINI_MODEL. Nếu chưa đặt khóa máy chủ, người học có thể dùng khóa riêng trong cửa sổ AI Answer. Khóa riêng chỉ lưu trong bộ nhớ tab và gọi trực tiếp tới Google. Chỉ khi bấm hỏi, ảnh gốc được gửi để phân tích. Kết quả AI được lưu chung.
+- Tham khảo mã từ [DepBo/Tool_EOS_FE_V2](https://github.com/DepBo/Tool_EOS_FE_V2/tree/4d78269d9b0911ca579ddb620cbd20875f8ec6cd), gồm phần tách lựa chọn và API kiểm tra đáp án. Thư viện OCR cùng giấy phép nằm trong vendor/ocr.

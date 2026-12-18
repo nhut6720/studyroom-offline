@@ -32,7 +32,7 @@
     const feedback=page.querySelector('.answer-feedback');
     if(feedback){
       const result=document.createElement('button');result.className='phone-result';result.textContent=feedback.classList.contains('wrong')?'Sai · Xem đáp án':feedback.classList.contains('unknown')?'Chưa rõ đáp án':'Đúng · Xem đáp án';
-      const detail=document.createElement('section');detail.className='phone-sheet phone-feedback';const closeDetail=document.createElement('button');closeDetail.textContent='×';closeDetail.className='feedback-close';closeDetail.setAttribute('aria-label','Đóng đáp án');closeDetail.onclick=()=>detail.classList.remove('open');detail.append(closeDetail,feedback);page.append(detail);
+      const detail=document.createElement('section');detail.className='phone-sheet phone-feedback';const closeDetail=document.createElement('button');closeDetail.textContent='×';closeDetail.className='feedback-close';closeDetail.setAttribute('aria-label','Đóng đáp án');closeDetail.onclick=()=>detail.classList.remove('open');detail.append(closeDetail,feedback);const board=page.querySelector('#speedBoard');if(board)detail.append(board);page.append(detail);
       result.onclick=()=>detail.classList.toggle('open');menu.append(result);
       if(window.androidFreshFeedback!=null){
         window.androidFreshFeedback=null;
@@ -98,4 +98,3 @@
   new MutationObserver(()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;compactPhone();if(!root.classList.contains('tv'))return;if(controls().includes(document.activeElement))return;const saved=lastFocus&&document.querySelector(lastFocus);focus(saved&&controls().includes(saved)?saved:controls()[0]);});}).observe(document.getElementById('app'),{childList:true,subtree:true});
   new MutationObserver(()=>{if(root.classList.contains('tv'))requestAnimationFrame(()=>focus(controls()[0]));}).observe(modal,{childList:true,attributes:true,attributeFilter:['open']});
 })();
-

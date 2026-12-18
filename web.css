@@ -46,3 +46,13 @@ html body dialog .mode-cards.exam-mode-picker, .android dialog .mode-cards.exam-
 @media(min-width:650px){.reader-spread:has(.reader-side-col),.reader-spread:has(.comments-panel){display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;gap:16px;}}
 
 .practice-streak{display:inline-flex;align-items:center;white-space:nowrap;flex:none;padding:4px 8px;border-radius:12px;background:#fff1cf;color:#714100;font-size:12px;font-weight:700}
+.sr-mix,.sr-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.sr-mix label,.sr-sources label{display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid #8aa69a55;border-radius:10px;cursor:pointer;font-size:14px}
+.sr-mix input,.sr-sources input{width:18px;height:18px;flex:none;accent-color:#168061}
+.sr-mix label:has(:checked),.sr-sources label:has(:checked){background:#2aaf8015;border-color:#21957577}
+.sr-sources{display:grid;gap:7px;max-height:45dvh;overflow:auto;margin:16px 0}
+.sr-note{width:100%;min-height:180px;border:1px solid #76948777;border-radius:12px;background:transparent;color:inherit;font:inherit;padding:14px}
+.sr-tools button{padding:8px 10px;font-size:13px;flex:1;white-space:nowrap}
+.sr-random{margin:0 0 14px}.sr-board,.sr-answer{padding:16px;border:1px solid #76948755;border-radius:14px;margin-top:12px;background:#24865b0a;overflow-wrap:anywhere}
+.sr-board .row{padding:6px 0}.sr-ocr{display:block;text-align:center;padding:3px;font-size:12px}
+#aiApply[hidden]{display:none}#keyHelp summary{cursor:pointer}#aiResult:empty{display:none}
