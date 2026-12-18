@@ -120,7 +120,32 @@
   async function toggleAutoNext(){settings.autoNext=settings.autoNext===false;if(!settings.autoNext)clearTimeout(autoTimer);if(!embedded)await put('settings',{...settings,id:'preferences'}).catch(()=>{});else try{localStorage.setItem('studyroom-portable-autonext',settings.autoNext?'1':'0');}catch{}renderSession();notify(settings.autoNext?'Đã bật tự chuyển câu khi trả lời đúng.':'Đã tắt tự chuyển câu để đọc gợi ý học thuộc.');}
   async function loadHints(){if(embedded)return;try{const r=await fetch('ite-hints.json');if(!r.ok)return;const d=await r.json();if(d&&typeof d==='object'){iteHints={byId:d.byId||{},bySource:d.bySource||{},byExamIndex:d.byExamIndex||{}};for(const exam of exams)if(applyHintAnswers(exam)&&!exam.remote&&db)put('exams',exam).catch(()=>{});}}catch{}}
   function applyHintAnswers(exam){if(!exam||!Array.isArray(exam.questions))return false;let changed=false;for(const q of exam.questions){if(q.answer)continue;const h=resolveHint(exam,q),ans=h?.ans?C.letters(h.ans):null;if(!ans)continue;q.answer=ans;q.answerMethod='manifest';q.community={...q.community,status:'provided',verified:false};if(ans.length>1)q.type='multi';for(const a of ans)if(Array.isArray(q.options)&&!q.options.includes(a))q.options.push(a);if(!q.explanation)q.explanation='Đáp án bổ sung từ ngân hàng 395 câu ITE Học Vui.';changed=true;}if(changed)exam.unknown=exam.questions.filter(q=>!q.answer).length;return changed;}
-  function resolveHint(exam,q){if(!q)return null;if(q.hint&&(q.hint.kwEn||q.hint.why||q.hint.tip))return q.hint;if(q.id&&iteHints.byId[String(q.id)])return iteHints.byId[String(q.id)];if(q.source&&iteHints.bySource[q.source])return iteHints.bySource[q.source];const srcExam=q.sourceExamId?exams.find(x=>x.id===q.sourceExamId):exam;const qIdx=q.sourceQuestionIndex||q.index;if(srcExam?.source&&iteHints.byExamIndex[srcExam.source+'|'+qIdx])return iteHints.byExamIndex[srcExam.source+'|'+qIdx];return null;}
+  function originalHint(exam,q){if(!q)return null;if(q.hint&&(q.hint.kwEn||q.hint.why||q.hint.tip))return q.hint;if(q.id&&iteHints.byId[String(q.id)])return iteHints.byId[String(q.id)];if(q.source&&iteHints.bySource[q.source])return iteHints.bySource[q.source];const srcExam=q.sourceExamId?exams.find(x=>x.id===q.sourceExamId):exam;const qIdx=q.sourceQuestionIndex||q.index;if(srcExam?.source&&iteHints.byExamIndex[srcExam.source+'|'+qIdx])return iteHints.byExamIndex[srcExam.source+'|'+qIdx];return null;}
+  const aiHints=new Map();
+  function resolveHint(exam,q){
+    const hint=originalHint(exam,q);
+    if(!q||hint?.kwEn||hint?.kwVn||hint?.why||hint?.tip||hint?.qv)return hint;
+    const ref=q.sourceExamId?exams.find(x=>x.id===q.sourceExamId):exam;
+    const rows=aiHints.get(ref?.id);
+    const ai=q.aiHint||rows?.get(q.sourceQuestionIndex||q.index);
+    if(ai?.ai_answer)return {ai:String(ai.ai_answer),different:!!q.answer?.length&&String(ai.ai_answer).toUpperCase().replace(/[^A-F]/g,'').split('').sort().join('')!==[...q.answer].sort().join(''),why:ai.reason,ans:hint?.ans};
+    const comment=q.comments?.find(c=>/^FUO AI$/i.test(c.author?.trim())&&c.text?.trim());
+    if(comment)return {ai:comment.text,ans:hint?.ans};
+    if(q.answerMethod==='ai_supplemented'&&q.answer?.length)return {ai:q.answer.join(', '),why:q.explanation,ans:hint?.ans};
+    return hint;
+  }
+  async function loadAiHints(exam){
+    if(embedded||!exam?.remote||!exam.source||aiHints.has(exam.id))return;
+    aiHints.set(exam.id,new Map());
+    try{
+      const id=await digest(exam.source);
+      if(!id.startsWith(exam.remote))return;
+      const rows=await resultRequest('/ai_answers?select=question_index,ai_answer,reason&exam_id=eq.'+id);
+      aiHints.set(exam.id,new Map(rows.map(r=>[Number(r.question_index),r])));
+      if(rows.length&&session?.exam===exam&&session.mode==='study'&&!$('modal')?.open)renderStudyReader();
+    }catch{aiHints.delete(exam.id);}
+  }
+
   function starIdentity(exam,q){return {examId:q.sourceExamId||exam.id,questionIndex:q.sourceQuestionIndex||q.index};}
   function starKey(examId,questionIndex){return JSON.stringify([examId,Number(questionIndex)]);}
   function hasStar(exam,q){const ref=starIdentity(exam,q);return stars.has(starKey(ref.examId,ref.questionIndex));}
@@ -153,7 +178,9 @@
     modal.querySelectorAll('[data-star-jump]').forEach(b=>b.onclick=()=>startSession(exam,'practice',false,Number(b.dataset.starJump)));
     bind('starredPractice',()=>showStarExam(exam.subject,exam.id));bind('closeStarred',()=>showExam(exam.id));
   }
-  function renderHintBody(hint){const kw=[hint.kwEn,hint.kwVn].filter(Boolean).join(' = ');const mean=hint.kwMean?` <span class="study-hint-mean">(${esc(hint.kwMean)})</span>`:'';const qv=hint.qv?`<div class="study-hint-qv"><strong>Dịch:</strong> ${esc(hint.qv)}</div>`:'';return `${kw?`<div class="study-hint-row"><span class="study-hint-label kw">Từ khoá:</span><span class="study-hint-kw">${esc(kw)}</span>${mean}</div>`:''}${hint.why?`<div class="study-hint-row"><span class="study-hint-label why">Vì sao?</span><span>${esc(hint.why)}</span></div>`:''}${hint.tip?`<div class="study-hint-tip"><strong>Mẹo:</strong>${esc(hint.tip)}</div>`:''}${qv}`;}
+  function renderHintBody(hint){
+    if(hint.ai)return `<div class="study-hint-row"><strong class="study-hint-label kw">AI Answer</strong><span>${esc(hint.ai)}</span></div>${hint.why?`<p>${esc(hint.why)}</p>`:''}<small>${hint.different?'Khác đáp án chấm điểm · ':''}Tham khảo từ AI · Chưa xác minh</small>`;
+    const kw=[hint.kwEn,hint.kwVn].filter(Boolean).join(' = ');const mean=hint.kwMean?` <span class="study-hint-mean">(${esc(hint.kwMean)})</span>`:'';const qv=hint.qv?`<div class="study-hint-qv"><strong>Dịch:</strong> ${esc(hint.qv)}</div>`:'';return `${kw?`<div class="study-hint-row"><span class="study-hint-label kw">Từ khoá:</span><span class="study-hint-kw">${esc(kw)}</span>${mean}</div>`:''}${hint.why?`<div class="study-hint-row"><span class="study-hint-label why">Vì sao?</span><span>${esc(hint.why)}</span></div>`:''}${hint.tip?`<div class="study-hint-tip"><strong>Mẹo:</strong>${esc(hint.tip)}</div>`:''}${qv}`;}
   function renderHintCard(hint){if(!hint||!hintPrefs.visible||hintPrefs.mode==='floating')return '';return `<section class="study-hint-card" aria-label="Gợi ý học thuộc"><div class="study-hint-head"><span class="row">${icon('bulb')}Gợi ý học thuộc${hint.n?' <span class="badge">#'+esc(hint.n)+(hint.r?' · Đợt '+esc(hint.r):'')+'</span>':''}</span><span class="hint-actions"><button type="button" class="hint-action-btn" data-hint-mode="floating" title="Tách thành cửa sổ nổi để kéo thả tự do">Tách cửa sổ</button><button type="button" class="hint-action-btn" data-hint-hide="1" title="Ẩn gợi ý">Ẩn</button></span></div>${renderHintBody(hint)}</section>`;}
   function setHintMode(mode){hintPrefs.mode=mode==='floating'?'floating':'docked';hintPrefs.visible=true;hintPrefs.collapsed=false;saveHintPrefs();if(session)renderSession();else syncFloatingHint();}
   function toggleHintVisible(){hintPrefs.visible=!hintPrefs.visible;saveHintPrefs();if(session)renderSession();else syncFloatingHint();}
@@ -426,10 +453,11 @@
   }
   function indices(){if(!session)return [];return session.exam.questions.flatMap((q,i)=>{if(session.filter==='all')return [i];if(session.filter==='starred')return hasStar(session.exam,q)?[i]:[];const checked=session.submitted||session.checked[q.index];if(session.filter==='wrong')return checked&&C.grade(q,session.answers[q.index])==='wrong'?[i]:[];if(session.filter==='unknown')return !q.answer?[i]:[];return !(session.answers[q.index]?.length)?[i]:[];});}
   function renderStudyReader(){
+    loadAiHints(session.exam);
     renderToken++;const token=renderToken,s=session,e=s.exam,q=e.questions[s.current];
     const hintHtml=renderHintCard(resolveHint(e,q));
     const hasCommentsPanel=!q.full||q.answerMethod==='ai_supplemented'||q.explanation;
-    const commentsHtml=hasCommentsPanel?'<section class="comments-panel"><h3>Đáp án và giải thích</h3>'+ (q.answer?.length?'<p>Đáp án: <strong>'+esc(q.answer.join(', '))+'</strong></p>':'')+('<p><strong>'+esc(q.answerMethod==='ai_supplemented'?'Do AI trả lời — chưa xác minh.':q.answerMethod==='manual'?'Đáp án do bạn xác nhận.':q.community?.status==='printed_reference'?'Nguồn: đáp án in trong đề — chưa xác minh độc lập.':q.comments?.length?'Nguồn: đáp án trong dữ liệu và bình luận đi kèm.':q.answer?'Nguồn: manifest của bộ đề; không có bình luận đối chiếu.':'Chưa có đáp án để xác định.')+'</strong></p>')+(q.explanation?'<p>'+esc(q.explanation)+'</p>':'')+(q.comments.length?q.comments.slice(0,5).map(c=>'<div class="comment"><strong>'+esc(c.author||'Bình luận')+'</strong>'+esc(c.text)+'</div>').join(''):'<p>Không có ảnh ghép hoặc bình luận trong dữ liệu đề.</p>')+'</section>':'';
+    const commentsHtml=hasCommentsPanel?'<section class="comments-panel"><h3>Đáp án và giải thích</h3>'+ (q.answer?.length?'<p>Đáp án: <strong>'+esc(q.answer.join(', '))+'</strong></p>':'')+('<p><strong>'+esc(q.answerMethod==='ai_supplemented'?'Do AI trả lời — chưa xác minh.':q.answerMethod==='supabase_override'?'Đáp án đã sửa trên Supabase.':q.answerMethod==='manual'?'Đáp án do bạn xác nhận.':q.community?.status==='printed_reference'?'Nguồn: đáp án in trong đề — chưa xác minh độc lập.':q.comments?.length?'Nguồn: đáp án trong dữ liệu và bình luận đi kèm.':q.answer?'Nguồn: manifest của bộ đề; không có bình luận đối chiếu.':'Chưa có đáp án để xác định.')+'</strong></p>')+(q.explanation?'<p>'+esc(q.explanation)+'</p>':'')+(q.comments.length?q.comments.slice(0,5).map(c=>'<div class="comment"><strong>'+esc(c.author||'Bình luận')+'</strong>'+esc(c.text)+'</div>').join(''):'<p>Không có ảnh ghép hoặc bình luận trong dữ liệu đề.</p>')+'</section>':'';
     const sideHtml=(commentsHtml||hintHtml)?`<div class="reader-side-col">${commentsHtml}${hintHtml}</div>`:'';
     const starBtn=`<button id="readerToggleStar" type="button" class="star-button ${hasStar(e,q)?'active':''}" aria-pressed="${hasStar(e,q)}" title="${hasStar(e,q)?'Bỏ đánh dấu sao (S)':'Đánh dấu sao câu này (S)'}">${icon('star')}</button>`;
     const hintBtn=`<button id="readerHintToggle" type="button" class="hint-toggle-btn ${hintPrefs.visible?'is-on':'is-off'}" title="Bật/tắt gợi ý học thuộc">${icon('bulb')}<span>${hintPrefs.visible?'Gợi ý: Hiện':'Gợi ý: Ẩn'}</span></button>`;
