@@ -135,10 +135,10 @@
     return hint;
   }
   async function loadAiHints(exam){
-    if(embedded||!exam?.remote||!exam.source||aiHints.has(exam.id))return;
+    if(embedded||!exam?.remote||!(exam.aiSource||exam.source)||aiHints.has(exam.id))return;
     aiHints.set(exam.id,new Map());
     try{
-      const id=await digest(exam.source);
+      const id=await digest(exam.aiSource||exam.source);
       if(!id.startsWith(exam.remote))return;
       const rows=await resultRequest('/ai_answers?select=question_index,ai_answer,reason&exam_id=eq.'+id);
       aiHints.set(exam.id,new Map(rows.map(r=>[Number(r.question_index),r])));
@@ -440,6 +440,7 @@
         const metadata=await catalogJSON(exam.remote+'/'+exam.fingerprint+'.json');
         if(!modal.open||!picker?.isConnected)return;
         exam.questions=metadata.questions;
+        if(metadata.source)exam.aiSource=metadata.source;
         applyHintAnswers(exam);
       }catch{notify('Chưa mở được đề trực tuyến. Hãy kiểm tra kết nối và thử lại.');return;}
       finally{if(picker)picker.inert=false;}
