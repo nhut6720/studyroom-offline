@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
 
-  const TESSERACT_CDN = 'vendor/ocr/tesseract.min.js';
+  const TESSERACT_CDN = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
   const CACHE_KEY = 'studyroom-ocr-layouts-v2';
   const MAX_CACHE = 1200;
 
@@ -50,8 +50,8 @@
       const T = await loadTesseract();
       const scheduler = T.createScheduler();
       const cores = Number(navigator.hardwareConcurrency) || 4;
-      const count = Math.max(1, Math.min(2, Math.floor(cores / 2) || 2));
-      const workers = await Promise.all(Array.from({ length: count }, () => T.createWorker('eng',1,{workerPath:new URL('vendor/ocr/worker.min.js',location.href).href,corePath:new URL('vendor/ocr/tesseract-core-lstm.wasm.js',location.href).href,langPath:new URL('vendor/ocr',location.href).href})));
+      const count = Math.max(2, Math.min(4, Math.floor(cores / 2) || 2));
+      const workers = await Promise.all(Array.from({ length: count }, () => T.createWorker('eng')));
       for (const w of workers) scheduler.addWorker(w);
       return scheduler;
     })().catch((err) => {
@@ -429,6 +429,7 @@
   }
 
   root.LocalOptionShuffler = {
+    loadTesseract,
     analyzeBlob,
     composeShuffledBlob,
     makeShuffledPermutation,
