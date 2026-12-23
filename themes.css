@@ -86,3 +86,42 @@ html[data-theme=dark] .season-field :is(select,optgroup,option){background:#1929
  @media(hover:hover){[data-vn-scene] :is(.shell,dialog) button:enabled:hover{transform:translateY(-2px);border-color:var(--season-ink)}}
 }
 @keyframes vn-arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+/* Decorative layers never participate in input or scrolling. */
+.vn-sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1100;contain:strict;color:#fff}
+.vn-sky:empty{display:none}
+.vn-sky i{position:absolute;top:-26px;line-height:1;font-style:normal;color:var(--rim-color);animation:vn-fall linear infinite}
+.vn-sky .grain{width:1em;height:1em;border-radius:60% 0 60% 0;background:currentColor;box-shadow:0 0 4px currentColor}
+[data-vn-winter] .vn-sky i{color:#fff;text-shadow:0 0 4px #62b8ef}
+[data-vn-winter] .vn-sky .grain{border-radius:50%}
+html:not([data-theme=dark]) [data-vn-winter] .vn-sky i{color:#74bde7}
+[data-vn-scene]:not([data-vn-winter]) .season-trigger::before{width:16px;height:16px;background:var(--rim-art) left center/64px 16px no-repeat;border-radius:0}
+@media(min-width:961px) and (min-height:720px){
+ [data-vn-scene]:not([data-vn-winter]) .sidebar nav [data-vn-art]{height:92px}
+}
+.sidebar nav [data-vn-art]{height:0}
+[data-vn-winter] .sidebar nav [data-vn-art]{display:none}body:has(.session-page,.study-reader) .vn-sky{opacity:.23}
+@keyframes vn-fall{0%{transform:translate(-14px,0)}35%{transform:translate(17px,37vh)}65%{transform:translate(-12px,68vh)}100%{transform:translate(18px,calc(100vh + 50px))}}
+[data-vn-scene] .topbar{position:relative}
+[data-vn-scene] :is(.topbar,.sidebar)::after{content:"";position:absolute;pointer-events:none;inset:0 0 auto;height:13px;background:var(--rim-art) center top/54px 13px repeat-x}
+[data-vn-scene] .sidebar nav{border-radius:15px;outline:1px solid color-mix(in srgb,var(--season-ink) 28%,transparent);outline-offset:5px}
+[data-vn-scene] .sidebar .nav-btn.active{background:color-mix(in srgb,var(--season-ink) 14%,var(--mint));color:var(--season-ink)}
+[data-vn-scene] .topbar .season-trigger{color:var(--season-ink);background:color-mix(in srgb,var(--season-ink) 11%,transparent)}
+[data-vn-winter] :is(.topbar,.sidebar)::after{background:url(garland.svg) center top/150px 20px repeat-x;height:20px;filter:drop-shadow(0 1px 3px #ffbd5366)}
+[data-vn-winter] .topbar{padding-top:16px;box-shadow:inset 0 -2px 0 #8cdfff66}
+[data-vn-winter] .sidebar .nav-btn.active{position:relative;padding-right:20px;padding-left:10px;gap:7px}
+[data-vn-winter] .sidebar .nav-btn.active::after{content:"❄";position:absolute;right:5px;color:var(--season-ink);font-size:14px}
+[data-vn-winter] .season-trigger::before{content:"❄";background:none;width:auto;height:auto;font-size:17px}
+@media(min-width:961px) and (min-height:720px){
+ [data-vn-winter] .sidebar nav::after{content:"";display:block;pointer-events:none;height:108px;background:url(winter.svg) center bottom/contain no-repeat;border-radius:0 0 12px 12px}
+}
+@media(max-width:960px){
+
+ [data-vn-scene] .sidebar{padding-top:24px}
+ [data-vn-winter] .sidebar .nav-btn.active::after{display:none}
+ [data-vn-winter] .topbar{padding-top:21px;height:auto;min-height:72px}
+}
+@media(prefers-reduced-motion:no-preference){
+ [data-vn-winter] :is(.topbar,.sidebar)::after{animation:vn-lights 2.4s ease-in-out infinite alternate}
+}
+@keyframes vn-lights{from{opacity:.76}to{opacity:1}}
