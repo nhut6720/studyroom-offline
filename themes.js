@@ -335,10 +335,55 @@ function festivalScene(key,id){
   return `<svg viewBox="0 0 480 210" aria-hidden="true">${shade+sparks+ground+accents+detail+group(150,14,1,design())}</svg>`;
 }
 // Interactive SVGs own their listeners, so replacing a scene also removes its controls.
+const fallingPairs={
+  spring:'🌸 🍃',summer:'🫧 💧',autumn:'🍁 🍂',winter:'❄️ ❅',
+  101:'🎆 ✨',109:'🎓 📘',203:'⭐ 🚩',214:'💗 💌',227:'🩺 🩹',
+  308:'🌹 💗',320:'🌈 ☀️',322:'💧 🫧',326:'🔥 ⭐',327:'🏅 ⚽',
+  401:'🐟 🫧',qingming:'🍃 🌿',407:'❤️ 🩺',421:'📚 🔖',422:'🌍 🌱',430:'🕊️ 🇻🇳',
+  501:'⚙️ 🛠️',507:'⛰️ ⭐',515:'🚩 🥁',519:'🪷 🍃',
+  601:'🎈 🪁',605:'🌱 🍃',608:'🐚 🐠',621:'📰 🖋️',628:'🏠 💕',
+  711:'🌐 💛',727:'🕯️ 🌼',728:'🤝 ⚙️',819:'🚩 ✨',902:'🇻🇳 ⭐',905:'🎒 ✏️',
+  1001:'🍵 🌿',1010:'🕊️ 🍂',1013:'💼 📈',1020:'💐 🦋',1031:'🎃 🦇',
+  1109:'⚖️ 📜',1118:'🤝 🌸',1119:'👔 ✨',1120:'✏️ 🌹',
+  '1123-temple':'🏛️ 📜','1123-health':'🩹 ❤️',1124:'🎭 🎶',
+  1201:'🎗️ ❤️',1219:'🕯️ 🕊️',1222:'🪖 ⭐',1224:'🔔 ❄️',1225:'❄️ 🎁',1231:'🎊 🎉',
+  mother:'🌷 💞',father:'👔 💙',
+  A101:'🧧 🌼',A106:'🪷 🌿',A110:'🪙 ✨',A113:'🎶 🍃',A115:'🏮 ✨',
+  A303:'🍡 🌸',A310:'🥁 🌾',A408:'🐎 🎋',A415:'🪷 🕯️',A505:'🍒 🌿',
+  A707:'💜 🌧️',A715:'🌹 🕯️',A815:'🏮 🌕',A909:'🌼 🍂',
+  A1010:'🌾 🍚',A1015:'🍚 🌱',A1223:'🐠 ☁️',eve:'🎇 🧧'
+};
+function buildSeasonBank(svg,key,index){
+  const winter=index===3||index===5;
+  const id=key===0?['spring','summer','autumn','winter'][index]:key===1123?key+'-'+index:key;
+  const pair=fallingPairs[id].split(' ');
+  const bank=document.createElementNS(svg.namespaceURI,'g');
+  bank.setAttribute('class','vn-bank');
+  bank.setAttribute('aria-hidden','true');
+  const snowman=`
+    <g class="vn-base"><circle cx="54" cy="179" r="22" fill="#c9e8ff"/><circle cx="51" cy="176" r="19" fill="#f9fdff"/></g>
+    <g class="vn-head"><circle cx="54" cy="145" r="17" fill="#eaf7ff"/><circle cx="51" cy="143" r="14" fill="white"/></g>
+    <g class="vn-face">
+      <path d="M35 171l-16-12m6 4-1-10m49 18 17-13m-7 5 1-10" fill="none" stroke="#a36d49" stroke-width="4" stroke-linecap="round"/>
+      <path d="M40 158q13 7 27 0m-4 4 11 15" stroke="#ef455c" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <path fill="#19344a" d="M47 142a2 2 0 1 0 4 0a2 2 0 1 0-4 0M59 142a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/>
+      <path d="M54 144l18 3-18 3Z" fill="#ff8b27"/>
+      <path d="M49 151q6 5 12 0" stroke="#19344a" stroke-width="1.6" fill="none"/>
+      <circle cx="54" cy="173" r="2.5" fill="#19344a"/><circle cx="54" cy="184" r="2.5" fill="#19344a"/>
+      <path d="M36 137Q45 109 68 132Z" fill="#ef455c"/><circle cx="40" cy="126" r="5" fill="white"/>
+    </g>`;
+  const symbol=(value,x,y,size,cls)=>`<text class="${cls}" text-anchor="middle" x="${x}" y="${y}" font-size="${size}" font-family="Apple Color Emoji,Segoe UI Emoji,sans-serif">${value}</text>`;
+  bank.innerHTML=`<path class="vn-drift" fill="${winter?'#dbf1ff':'var(--rim-color,#ffd786)'}" opacity="${winter?1:.44}" d="M0 205Q38 178 90 193T199 200T312 201T420 197Q454 191 480 202V210H0Z"/>`+
+    (winter?snowman:symbol(pair[0],48,190,42,'vn-base')+symbol(pair[1],78,158,25,'vn-head')+symbol(pair[1],410,198,19,'vn-face'))+
+    `<path class="vn-drift" fill="${winter?'#fff':'var(--rim-color,#ffd786)'}" d="M0 203Q55 192 117 204T269 205T411 204Q458 199 480 205V210H0Z"/>`;
+  svg.append(bank);
+}
+
 function enableSceneArt(host,choice){
   const svg=host.querySelector('svg');
   if(!svg||host.closest('button,a,label'))return;
   const [key,label,id]=choice;
+  buildSeasonBank(svg,key,id);
   host.removeAttribute('aria-hidden');
   svg.removeAttribute('aria-hidden');
   svg.setAttribute('role','button');

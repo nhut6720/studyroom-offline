@@ -135,3 +135,16 @@ svg.vn-play [data-vn-fx]{pointer-events:none;user-select:none}
   svg.vn-play{transition:filter .2s ease}
   svg.vn-play:hover{filter:brightness(1.12) drop-shadow(0 3px 6px #7adfff38)}
 }
+
+.vn-bank{pointer-events:none}
+.vn-bank>*{transform-box:fill-box;transform-origin:center bottom}
+@media(prefers-reduced-motion:no-preference){
+  .vn-bank .vn-drift{animation:vn-collect 18s ease-out both}
+  .vn-bank .vn-base{animation:vn-roll 8s ease-out both}
+  .vn-bank .vn-head{animation:vn-stack 5s 7s ease-in-out both}
+  .vn-bank .vn-face{animation:vn-reveal 1s 12s ease-out both}
+}
+@keyframes vn-collect{from{transform:scaleY(.05)}to{transform:scaleY(1)}}
+@keyframes vn-roll{0%{opacity:0;transform:translate(105px,5px) scale(.08)}25%{opacity:1}100%{transform:translate(0) scale(1)}}
+@keyframes vn-stack{0%{opacity:0;transform:translate(94px,34px) scale(.12)}45%{opacity:1;transform:translate(43px,31px) scale(.85)}75%{transform:translate(8px,-13px)}90%{transform:translateY(2px)}100%{transform:translateY(0)}}
+@keyframes vn-reveal{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
