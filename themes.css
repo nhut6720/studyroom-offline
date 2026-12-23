@@ -1,0 +1,88 @@
+@media(prefers-reduced-motion:no-preference){
+  [data-vn-art] [class^="scene-"]{transform-box:fill-box;transform-origin:center}
+  [data-vn-art] .scene-wave{transform-origin:left bottom;animation:vn-twig 4.8s ease-in-out infinite}
+  [data-vn-art] .scene-blink{animation:vn-blink 4.2s infinite}
+  [data-vn-art] .scene-star{animation:vn-starshine 2.4s ease-in-out infinite alternate}
+  [data-vn-art] .scene-light{animation:vn-glimmer 1.55s ease-in-out infinite alternate}
+  [data-vn-art] .scene-gift{transform-origin:center bottom;animation:vn-gift 5s ease-in-out infinite}
+  [data-vn-art] .scene-lantern{transform-origin:center top;animation:vn-swing 3.6s ease-in-out infinite alternate}
+  [data-vn-art] .scene-boat{animation:vn-float-boat 4s ease-in-out infinite alternate}
+  [data-vn-art] .scene-water{animation:vn-ripple 3s ease-in-out infinite alternate}
+  [data-vn-art] .scene-palm,.scene-bloom{animation:vn-swing 3s ease-in-out infinite alternate}
+  [data-vn-art] .scene-bouquet{transform-origin:center bottom;animation:vn-swing 5s ease-in-out infinite alternate}
+  [data-vn-art] .scene-burst{animation:vn-firework 3.4s ease-out infinite}
+  [data-vn-art] .scene-flag{transform-origin:left center;animation:vn-flag-wave 2.6s ease-in-out infinite alternate}
+  [data-vn-art] .scene-writing{stroke-dasharray:55;animation:vn-writing 4s ease-in-out infinite}
+}
+@keyframes vn-twig{0%,12%,52%,100%{transform:rotate(0)}22%,42%{transform:rotate(-34deg)}32%{transform:rotate(7deg)}}
+@keyframes vn-blink{0%,46%,51%,100%{transform:scaleY(1)}48%,49%{transform:scaleY(.08)}}
+@keyframes vn-starshine{to{transform:scale(1.12) rotate(10deg);filter:drop-shadow(0 0 4px #ffe692)}}
+@keyframes vn-glimmer{from{opacity:.45}to{opacity:1;transform:scale(1.25)}}
+@keyframes vn-gift{0%,65%,92%,100%{transform:none}72%{transform:rotate(-6deg)}79%{transform:translateY(-8px) rotate(5deg)}86%{transform:rotate(-3deg)}}
+@keyframes vn-swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes vn-float-boat{from{transform:translate(-12px,3px) rotate(-3deg)}to{transform:translate(10px,-4px) rotate(3deg)}}
+@keyframes vn-ripple{to{transform:translateX(14px);opacity:.45}}
+@keyframes vn-firework{0%,70%,100%{opacity:0}0%{transform:scale(.05)}12%{opacity:1}70%,100%{transform:scale(1.08) translateY(6px)}}
+@keyframes vn-flag-wave{to{transform:skewY(-4deg) scaleX(.94)}}
+@keyframes vn-writing{0%,100%{stroke-dashoffset:55}45%,80%{stroke-dashoffset:0}}
+[data-vn-art]{position:relative;overflow:hidden;pointer-events:none}
+[data-vn-art]:empty{display:none}
+[data-vn-art] svg{display:block;width:100%;height:100%;max-height:210px}
+[data-vn-scene] [data-vn-rim]{position:relative}
+[data-vn-scene] [data-vn-rim]::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:var(--rim-art) 8px 1px/32px 8px repeat-x;box-shadow:inset 0 1px var(--rim-color)}
+[data-vn-winter] [data-vn-rim]::before{box-shadow:inset 0 2px 8px #8cdaff99;filter:brightness(1.3)}
+@media(prefers-reduced-motion:no-preference){
+  [data-vn-winter] [data-vn-art]::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff 1px,transparent 2px) 0 0/39px 44px,radial-gradient(circle,#fff9 1px,transparent 2px) 7px 0/51px 66px;animation:vn-snow 6s linear infinite}
+  [data-vn-scene] [data-vn-rim]:hover::before{animation:vn-shine .8s ease-out}
+}
+@keyframes vn-shine{to{background-position:40px 1px}}
+@keyframes vn-snow{to{background-position:0 132px,7px 132px}}
+
+/* Studyroom keeps its surfaces and primary action colors. */
+body{--season-ink:var(--vn-light,var(--green))}
+html[data-theme="dark"] body{--season-ink:var(--vn-dark,var(--green))}
+[data-vn-scene] .hero{grid-template-columns:minmax(0,1fr) minmax(220px,43%);align-items:center;gap:18px}
+[data-vn-scene] .hero-art{display:none}
+.hero [data-vn-art]{width:100%;aspect-ratio:480/210;max-height:210px}
+[data-vn-scene] :is(.hero,.stat,.subject-card,.sidebar-footer,.mode-card,.exam-card){border-color:color-mix(in srgb,var(--season-ink) 26%,var(--border))}
+[data-vn-scene] :is(.hero .eyebrow,.stat-icon,.sidebar-footer strong,.subject-code,.page-heading .eyebrow){color:var(--season-ink)}
+[data-vn-scene] .sidebar .nav-btn.active{box-shadow:inset 3px 0 var(--season-ink)}
+[data-vn-scene] .topbar{border-bottom-color:color-mix(in srgb,var(--season-ink) 35%,var(--border))}
+[data-vn-scene] :is(.shell,dialog) button.primary{box-shadow:inset 0 2px #ffffff38,0 3px 9px color-mix(in srgb,var(--season-ink) 20%,transparent)}
+body .season-trigger{display:inline-flex;gap:8px;align-items:center;border-radius:24px;padding:8px 13px;font-size:13px;font-weight:600;min-width:0;max-width:240px;color:var(--season-ink);border:1px solid color-mix(in srgb,var(--season-ink) 38%,var(--border));background:color-mix(in srgb,var(--season-ink) 7%,transparent)}
+.season-trigger span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.season-trigger span:empty::after{content:"Chủ đề"}
+.season-trigger::before{content:"";width:10px;height:10px;flex:none;border-radius:100% 0 100% 0;background:currentColor}
+#modal>.season-trigger{margin-bottom:10px}
+dialog>[data-vn-art]{height:clamp(72px,14vh,126px);margin:0 auto 12px}
+dialog:has(#welcomeName)>[data-vn-art],#seasonDialog>[data-vn-art]{height:clamp(106px,22vh,184px)}
+#seasonDialog{width:min(480px,calc(100vw - 24px))}
+.season-field{display:grid;gap:9px;margin:16px 0;font-size:14px;font-weight:600}
+.season-field small{font-weight:400;opacity:.85;line-height:1.5}
+.season-field :is(select,optgroup,option){background:#fff;color:#20362f;color-scheme:light}
+html[data-theme=dark] .season-field :is(select,optgroup,option){background:#192921;color:#edf8f4;color-scheme:dark}
+.season-field select{width:100%;min-width:0;font-size:16px;padding:11px;border-radius:10px;border:1px solid var(--season-ink)}
+@media(max-width:1100px){.topbar .profile .name{display:none}.topbar .season-trigger{max-width:155px}}
+@media(max-width:760px){
+ body .topbar{height:auto;min-height:55px;padding:10px 15px;flex-wrap:wrap;gap:8px}
+ .topbar .profile{flex:1;flex-wrap:wrap;justify-content:flex-end;gap:7px}
+ .topbar .season-trigger{max-width:130px;padding:8px}
+ [data-vn-scene] .hero{grid-template-columns:minmax(0,1fr);gap:6px}
+ .hero [data-vn-art]{max-height:142px}
+}
+@media(max-width:580px){
+ .topbar .crumb{display:none}
+ .topbar .profile{justify-content:space-between}
+ .topbar .profile .season-trigger{flex:1}
+ .topbar .profile :is(#toggleTheme,#downloadApk) span{display:none}
+ body dialog{padding:18px}
+}
+@media(max-height:490px){dialog>[data-vn-art]:not(:empty){height:62px}}
+@media(prefers-reduced-motion:no-preference){
+ [data-vn-art] svg{animation:vn-arrive .38s ease-out}
+ [data-vn-scene] :is(.shell,dialog) button{transition:transform .18s ease,box-shadow .22s,border-color .22s,background-color .22s}
+ [data-vn-scene] :is(.shell,dialog) button:enabled:active{transform:scale(.97)}
+ [data-vn-scene] dialog[open],[data-vn-scene] .shell .content{animation:vn-arrive .25s ease-out}
+ @media(hover:hover){[data-vn-scene] :is(.shell,dialog) button:enabled:hover{transform:translateY(-2px);border-color:var(--season-ink)}}
+}
+@keyframes vn-arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
