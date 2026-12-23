@@ -127,6 +127,8 @@ html:not([data-theme=dark]) [data-vn-winter] .vn-sky i{color:#74bde7}
 @keyframes vn-lights{from{opacity:.76}to{opacity:1}}
 
 svg.vn-play{pointer-events:auto;cursor:pointer;touch-action:manipulation;outline-offset:-3px}
+svg.vn-play{-webkit-tap-highlight-color:transparent}
+svg.vn-play:focus:not(:focus-visible){outline:none}
 svg.vn-play:focus-visible{outline:2px solid var(--rim-color,#69dfce);border-radius:12px}
 svg.vn-play [data-vn-fx]{pointer-events:none;user-select:none}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
