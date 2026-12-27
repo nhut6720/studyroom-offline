@@ -3,7 +3,7 @@
   const C=QuizCore,$=id=>document.getElementById(id),app=$('app'),modal=$('modal');
   const boot=document.getElementById('embedded-data');
   const embedded=boot?JSON.parse(boot.textContent):null;
-  const paths={fire:'M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z',star:'m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z',book:'M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H4z M13 7a3 3 0 0 1 3-3h5v15h-5a4 4 0 0 0-3 2',grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',plus:'M12 5v14M5 12h14',search:'M21 21l-5-5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',arrow:'M5 12h14m-5-5 5 5-5 5',back:'M19 12H5m5-5-5 5 5 5',clock:'M12 8v5l3 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',history:'M3 12a9 9 0 1 0 3-6.7L3 8 M3 3v5h5 M12 7v5l3 2',chart:'M4 20V10h4v10 M10 20V4h4v16 M16 20v-7h4v7',folder:'M3 5h6l2 3h10v12H3z',refresh:'M20 7v5h-5M4 17v-5h5M20 12a8 8 0 0 0-14-5M4 12a8 8 0 0 0 14 5',settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2',check:'m5 12 4 4L19 6',download:'M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4',play:'m8 4 12 8-12 8z',pause:'M6 4h4v16H6z M14 4h4v16h-4z',bulb:'M9 18h6 M10 22h4 M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14',flag:'M5 22V3m0 1c5-5 9 5 15 0v10c-6 5-10-5-15 0',volume:'M11 5 6 9H2v6h4l5 4z M15.5 8.5a5 5 0 0 1 0 7 M18.5 5.5a9 9 0 0 1 0 13',volumeOff:'M11 5 6 9H2v6h4l5 4z M22 9l-6 6 M16 9l6 6',moon:'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z',sun:'M12 7a5 5 0 1 0 0 10 5 5 0 1 0 0-10M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4'};
+  const paths={pin:'M15 3l6 6-4 1-4 5-1 5-8-8 5-1 5-4zM8 16l-5 5',fire:'M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z',star:'m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z',book:'M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H4z M13 7a3 3 0 0 1 3-3h5v15h-5a4 4 0 0 0-3 2',grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',plus:'M12 5v14M5 12h14',search:'M21 21l-5-5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',arrow:'M5 12h14m-5-5 5 5-5 5',back:'M19 12H5m5-5-5 5 5 5',clock:'M12 8v5l3 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',history:'M3 12a9 9 0 1 0 3-6.7L3 8 M3 3v5h5 M12 7v5l3 2',chart:'M4 20V10h4v10 M10 20V4h4v16 M16 20v-7h4v7',folder:'M3 5h6l2 3h10v12H3z',refresh:'M20 7v5h-5M4 17v-5h5M20 12a8 8 0 0 0-14-5M4 12a8 8 0 0 0 14 5',settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2',check:'m5 12 4 4L19 6',download:'M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4',play:'m8 4 12 8-12 8z',pause:'M6 4h4v16H6z M14 4h4v16h-4z',bulb:'M9 18h6 M10 22h4 M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14',flag:'M5 22V3m0 1c5-5 9 5 15 0v10c-6 5-10-5-15 0',volume:'M11 5 6 9H2v6h4l5 4z M15.5 8.5a5 5 0 0 1 0 7 M18.5 5.5a9 9 0 0 1 0 13',volumeOff:'M11 5 6 9H2v6h4l5 4z M22 9l-6 6 M16 9l6 6',moon:'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z',sun:'M12 7a5 5 0 1 0 0 10 5 5 0 1 0 0-10M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4'};
   const icon=name=>`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]||paths.book}"/></svg>`;
   const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let db,exams=[],history=[],sessions=[],stars=new Map(),settings={name:'',endpoint:'',sync:false,sound:true,autoNext:true,theme:'light'},session=null,subject=null,view='library',search='',libraryStatus='all',studiedFilter={status:'studied',subject:'',search:''},importing=false,rememberedRoot=null;
@@ -169,7 +169,7 @@
     const selected=sources.flatMap(e=>Array.isArray(e.questions)?e.questions.filter(q=>hasStar(e,q)).map(q=>({exam:e,q})):[]);
     if(!selected.length)return null;
     const questions=selected.map(({exam:e,q},i)=>({...q,index:i+1,label:e.title+' · '+q.label,sourceExamId:e.id,sourceQuestionIndex:q.index,sourceRemote:e.remote||null}));
-    return {id:'starred:'+JSON.stringify([scope||'*',sourceId||'*']),title:'Đề được đánh dấu sao'+(sourceId?' · '+sources[0].title:scope?' · '+scope:''),subject:scope||'TẤT CẢ MÔN',year:null,isStarred:true,fingerprint:JSON.stringify([sources.map(e=>[e.id,e.fingerprint]),selected.map(({exam:e,q})=>[e.id,q.index])]),unknown:questions.filter(q=>!q.answer).length,missing:0,questions};
+    return {id:'starred:'+JSON.stringify([scope||'*',sourceId||'*']),title:'Câu hỏi đã lưu'+(sourceId?' · '+sources[0].title:scope?' · '+scope:''),subject:scope||'TẤT CẢ MÔN',year:null,isStarred:true,fingerprint:JSON.stringify([sources.map(e=>[e.id,e.fingerprint]),selected.map(({exam:e,q})=>[e.id,q.index])]),unknown:questions.filter(q=>!q.answer).length,missing:0,questions};
   }
   async function showStarExam(scope=null,sourceId=null){await Promise.all(exams.filter(e=>e.remote&&starredCountOf(e)&&(!scope||scope===e.subject)&&(!sourceId||e.id===sourceId)).map(materialize));const exam=makeStarExam(scope,sourceId);if(!exam){notify('Chưa có câu nào được đánh dấu sao.');return;}openModal(`<span class="eyebrow">CÂU HỎI ĐÃ LƯU</span><h2>${esc(exam.title)}</h2><p>${exam.questions.length} câu được đánh dấu sao. Chọn cách học toàn bộ các câu này.</p>${embedded?'':'<div class="sr-mix"><label><input type="checkbox" id="mixOrder"> Đảo thứ tự câu</label><label><input type="checkbox" id="mixOptions"> Đảo ABCD bằng OCR trên máy</label></div><small>Áp dụng cho lượt luyện tập và thi thử mới. Ảnh khó nhận dạng sẽ giữ nguyên.</small>'}<div class="mode-cards exam-mode-picker"><button data-vn-rim class="mode-card" id="starStudy">${icon('book')}<strong>Học thuộc</strong><small>${exam.questions.length} câu</small></button><button data-vn-rim class="mode-card" id="starPractice">${icon('play')}<strong>Luyện tập</strong><small>${exam.questions.length} câu</small></button><button data-vn-rim class="mode-card" id="starEOS">${icon('clock')}<strong>Thi thử EOS</strong><small>${exam.questions.length} câu</small></button></div><div class="modal-actions"><button id="closeStarExam">Đóng</button></div>`);bind('starStudy',()=>startSession(exam,'study'));bind('starPractice',()=>startSession(exam,'practice'));bind('starEOS',()=>startSession(exam,'eos'));bind('closeStarExam',closeModal);}
   async function showStarredQuestions(exam){await materialize(exam);
@@ -287,18 +287,31 @@
     const client=await (await import('./firebase-client.mjs')).connect(config);
     const [profiles,remoteSessions,remoteHistory]=await Promise.all(['profile','sessions','history'].map(g=>client.restore(g)));
     if(!settings.name && profiles[0]?.name){settings.name=profiles[0].name;await put('settings',{...settings,id:'preferences'});}
-    for(const row of remoteHistory)if(!history.some(h=>h.id===row.id)){await put('history',row);history.push(row);}
-    for(const row of remoteSessions){
-      const i=sessions.findIndex(s=>s.id===row.id);
-      if(i>=0&&sessions[i].updatedAt>=row.updatedAt)continue;
-      await put('sessions',row);
-      if(i<0)sessions.push(row);else sessions[i]=row;
+    const known=new Set(history.map(h=>h.id));
+    const localIndex=new Map(sessions.map((row,i)=>[row.id,i]));
+    const remoteIndex=new Map(remoteSessions.map(row=>[row.id,row.updatedAt||0]));
+    const historyIds=new Set(remoteHistory.map(row=>row.id));
+    const additions=remoteHistory.filter(row=>!known.has(row.id));
+    const changes=remoteSessions.filter(row=>{
+      const local=sessions[localIndex.get(row.id)];
+      return !local||(row.updatedAt||0)>(local.updatedAt||0);
+    });
+    if(additions.length||changes.length){
+      await transaction(['history','sessions'],tx=>{
+        for(const row of additions)tx.objectStore('history').put(row);
+        for(const row of changes)tx.objectStore('sessions').put(row);
+      });
+      for(const row of additions)history.push(row);
+      for(const row of changes){
+        if(localIndex.has(row.id))sessions[localIndex.get(row.id)]=row;
+        else sessions.push(row);
+      }
     }
     cloud=client;
     window.studyroomCloud=client;
 
-    for(const row of history)if(!remoteHistory.some(r=>r.id===row.id))syncRow('history',row);
-    for(const row of sessions)if(!remoteSessions.some(r=>r.id===row.id&&r.updatedAt>=row.updatedAt))syncRow('sessions',row);
+    for(const row of history)if(!historyIds.has(row.id))syncRow('history',row);
+    for(const row of sessions)if(!remoteIndex.has(row.id)||remoteIndex.get(row.id)<row.updatedAt)syncRow('sessions',row);
     if(settings.name!==profiles[0]?.name && settings.name)syncRow('settings',settings);
   }
   async function put(store,value){await transaction([store],tx=>tx.objectStore(store).put(value));syncRow(store,value);}
@@ -315,7 +328,11 @@
   }
   async function initStorage(){db=await new Promise((resolve,reject)=>{const r=indexedDB.open('studyroom-library',2);r.onupgradeneeded=()=>{for(const name of ['exams','assets','history','settings','handles','sessions','stars'])if(!r.result.objectStoreNames.contains(name))r.result.createObjectStore(name,{keyPath:'id'});};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});exams=(await all('exams')).filter(e=>(!e.isRandom||e.generated) && e.storageMode!=='fs');
     for(const exam of exams){let changed=false;for(const q of exam.questions){if(q.answer||q.manualConfirmedAt)continue;const result=C.recoverAnswer(q);if(result.answer){q.answer=result.answer;q.answerMethod=result.method;q.community.status='community_plurality';if(q.answer.length>1)q.type='multi';for(const a of q.answer)if(!q.options.includes(a))q.options.push(a);changed=true;}}const obsolete=compactQuestionImages(exam);if(obsolete.length){exam.assetKeys=(exam.assetKeys||[]).filter(k=>!obsolete.includes(k));await transaction(['exams','assets'],tx=>{for(const key of obsolete)tx.objectStore('assets').delete(key);tx.objectStore('exams').put(exam);});}if(changed){exam.unknown=exam.questions.filter(q=>!q.answer).length;await put('exams',exam);}}
-    history=await all('history');sessions=await all('sessions');stars=new Map((await all('stars')).map(x=>[x.id,x]));const saved=await get('settings','preferences');if(saved){settings={...settings,...saved};if(saved.theme)applyTheme(saved.theme);}rememberedRoot=(await get('handles','root'))?.handle||null;}
+    const [attempts,progress,marked,saved,folder]=await Promise.all([
+      all('history'),all('sessions'),all('stars'),get('settings','preferences'),get('handles','root')
+    ]);
+    history=attempts;sessions=progress;stars=new Map(marked.map(x=>[x.id,x]));
+    if(saved){settings={...settings,...saved};if(saved.theme)applyTheme(saved.theme);}rememberedRoot=folder?.handle||null;}
   function elapsed(){if(!session)return 0;return session.elapsedBase+(session.running?Math.floor((Date.now()-session.resumedAt)/1000):0);}
   function time(value){const h=Math.floor(value/3600),m=Math.floor(value/60)%60,s=value%60;return(h?String(h).padStart(2,'0')+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
   async function imageURL(exam,path,q=null){if(!path)return '';const ownerId=q?.sourceExamId||exam.id,key=ownerId+':'+path;if(urls.has(key))return urls.get(key);const remote=q?.sourceRemote||exam.remote;if(remote && !embedded)return new URL(remote+'/'+path,catalogBase).href;
@@ -342,9 +359,9 @@
   function nickname(){return settings.name||'Người học';}
   function isStartedSession(s){return Boolean(s&&!s.submitted&&(Object.keys(s.answers||{}).length>0||Object.keys(s.checked||{}).length>0));}
   function modeLabel(mode){return mode==='study'?'Học thuộc':mode==='eos'?'EOS':'Luyện tập';}
-  function examStudyInfo(exam){
-    const attempts=history.filter(h=>h.examId===exam.id).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-    const active=sessions.filter(s=>(s.id===exam.id+':practice'||s.id===exam.id+':practice-v2'||s.id===exam.id+':eos')&&s.examFingerprint===exam.fingerprint&&isStartedSession(s));
+  function examStudyInfo(exam,attemptRows=history,sessionRows=sessions){
+    const attempts=attemptRows.filter(h=>h.examId===exam.id).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    const active=sessionRows.filter(s=>(s.id===exam.id+':practice'||s.id===exam.id+':practice-v2'||s.id===exam.id+':eos')&&s.examFingerprint===exam.fingerprint&&isStartedSession(s));
     const modes=[...new Set([...attempts.map(a=>a.mode),...active.map(s=>s.mode)])];
     const lastAt=Math.max(0,...attempts.map(a=>a.createdAt||0),...active.map(s=>s.updatedAt||0));
     const status=attempts.length?'done':active.length?'progress':'new';
@@ -353,41 +370,126 @@
   }
   function shell(content){const isDark=settings.theme==='dark';return `<div class="shell"><aside class="sidebar"><button type="button" id="brandHome" class="brand" aria-label="Studyroom — Trang chủ thư viện"><img class="studyroom-logo" src="icon.png" alt="">studyroom<span class="small muted">.</span></button><nav><button class="nav-btn ${view==='library'?'active':''}" id="navLibrary">${icon('grid')}Thư viện đề thi</button><button class="nav-btn ${view==='studied'?'active':''}" id="navStudied">${icon('history')}Lịch sử đã học</button><button class="nav-btn ${view==='history'?'active':''}" id="navHistory">${icon('chart')}Kết quả & xếp hạng</button><button class="nav-btn" id="navSettings">${icon('settings')}Cài đặt</button></nav><div data-vn-rim class="sidebar-footer"><strong>Không gian học của bạn</strong><br>Ảnh và tiến độ lưu trong trình duyệt này.<br><span class="muted">Studyroom Web · 1.8.0</span></div></aside><main class="main"><header class="topbar"><span class="crumb">Thư viện${subject?' / '+esc(subject):view==='studied'?' / Lịch sử đã học':view==='history'?' / Kết quả & xếp hạng':''}</span><div class="profile"><button class="season-trigger" aria-label="Chọn chủ đề giao diện" type="button" aria-haspopup="dialog" title="Chọn chủ đề giao diện"><span data-vn-label></span></button><button id="toggleTheme" class="ghost sound-btn" type="button" title="${isDark?'Chuyển giao diện sáng':'Chuyển giao diện tối'}" aria-label="Đổi giao diện sáng tối">${icon(isDark?'sun':'moon')}<span>${isDark?'Sáng':'Tối'}</span></button><a id="downloadApk" class="apk-download btn-icon" href="https://studyroom-offline.vercel.app/downloads/Studyroom-Android-TV-Mobile-v2.1.8.apk" download title="Android v2.1.8 · TV & Mobile">${icon('download')}<span>Tải APK</span></a><span class="avatar">${esc(nickname()[0].toUpperCase())}</span><span class="name">${esc(nickname())}</span></div></header><div class="content">${content}</div></main></div>`;}
   function bindShell(){bind('brandHome',()=>{view='library';subject=null;search='';libraryStatus='all';renderLibrary();});bind('toggleTheme',toggleTheme);bind('navLibrary',()=>{view='library';subject=null;search='';libraryStatus='all';renderLibrary();});bind('navStudied',()=>{view='studied';subject=null;studiedFilter={status:'studied',subject:'',search:''};renderStudied();});bind('navHistory',()=>{view='history';subject=null;renderHistory();});bind('navSettings',showSettings);bind('addExams',showImport);bind('rescan',scanAgain);}
-  function statsHtml(list){const count=list.reduce((n,e)=>n+e.questions.length,0),studiedCount=list.filter(e=>examStudyInfo(e).status!=='new').length;return `<div class="stats"><div data-vn-rim class="stat"><span class="stat-icon">${icon('book')}</span><div><strong>${list.length}</strong><small>Bộ đề trong thư viện</small></div></div><div data-vn-rim class="stat"><span class="stat-icon">${icon('grid')}</span><div><strong>${count.toLocaleString('vi-VN')}</strong><small>Câu hỏi sẵn sàng</small></div></div><button data-vn-rim class="stat stat-clickable" id="openStudiedStat" type="button"><span class="stat-icon">${icon('history')}</span><div><strong>${studiedCount} / ${list.length}</strong><small>${subject?'Đề đã học trong môn':'Bộ đề đã từng học'}</small></div></button></div>`;}
+  function statsHtml(list,info){const count=list.reduce((n,e)=>n+e.questions.length,0),studiedCount=list.filter(e=>info.get(e).status!=='new').length;return `<div class="stats"><div data-vn-rim class="stat"><span class="stat-icon">${icon('book')}</span><div><strong>${list.length}</strong><small>Bộ đề trong thư viện</small></div></div><div data-vn-rim class="stat"><span class="stat-icon">${icon('grid')}</span><div><strong>${count.toLocaleString('vi-VN')}</strong><small>Câu hỏi sẵn sàng</small></div></div><button data-vn-rim class="stat stat-clickable" id="openStudiedStat" type="button"><span class="stat-icon">${icon('history')}</span><div><strong>${studiedCount} / ${list.length}</strong><small>${subject?'Đề đã học trong môn':'Bộ đề đã từng học'}</small></div></button></div>`;}
+  const normalizeQuery=text=>String(text).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replaceAll('đ','d').trim();
+  const pinKey='studyroom-pins-v1';
+  let pinned=new Set();
+  try{pinned=new Set(JSON.parse(localStorage.getItem(pinKey)||'[]'))}catch{}
+  document.addEventListener('keydown',event=>{
+    if(view!=='library'||event.key!=='/'||event.ctrlKey||event.altKey||event.metaKey||
+       document.querySelector('dialog[open]')||event.target.closest('input,select,textarea,[contenteditable]'))return;
+    event.preventDefault();
+    $('search')?.focus();
+  });
+  function subjectTile(code,group,info){
+    let done=0,unfinished=0,questions=0;
+    for(const e of group){
+      const status=info.get(e).status;
+      if(status==='done')done++;
+      if(status==='progress')unfinished++;
+      questions+=e.questions.length;
+    }
+    const progress=Math.round(done/group.length*100);
+    const years=group.map(e=>Number(e.year)).filter(Boolean);
+    const first=Math.min(...years),last=Math.max(...years);
+    const hue=[...code].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,0);
+    const name=esc(code);
+    return `<article class="course" style="--tone:${hue}">
+      <button class="pin-course" data-pin="${name}" aria-pressed="${pinned.has(code)}"
+        aria-label="Ghim môn ${name}" title="${pinned.has(code)?'Bỏ ghim':'Ghim lên đầu'}">${icon('pin')}</button>
+      <button data-vn-rim class="subject-card" data-subject="${name}">
+        <span class="subject-code">${icon('book')}</span><h3>${name}</h3>
+        <span class="course-meta">${group.length} bộ đề · ${questions.toLocaleString('vi-VN')} câu hỏi</span>
+        <span class="course-progress"><span>Hoàn thành ${done}/${group.length} đề</span><b>${progress}%</b></span>
+        <span class="course-track"><i style="width:${progress}%"></i></span>
+        <span class="card-foot"><span>${unfinished?unfinished+' đang làm':!years.length?'Chưa rõ năm':first===last?first:first+' – '+last}</span>${icon('arrow')}</span>
+      </button>
+    </article>`;
+  }
   function renderLibrary(){renderToken++;const token=renderToken;view='library';
     const list=subject?exams.filter(e=>e.subject===subject):exams;
-    const heading=`<div class="page-heading"><div>${subject?'<button class="back" id="backSubjects">'+icon('back')+'Tất cả môn học</button>':'<span class="eyebrow">YOUR LEARNING SPACE</span>'}<h1>${subject?esc(subject):'Hôm nay, học gì nào?'}</h1><p>${subject?'Các bộ đề được sắp xếp theo năm. Chọn đề và bắt đầu theo cách của bạn.':'Tất cả môn học và bộ đề của bạn, trong một không gian gọn gàng.'}</p></div><div class="home-actions"><button class="primary btn-icon" id="addExams">${icon('plus')}Thêm đề</button></div></div>`;
-    const hero=subject?'':`<div data-vn-rim class="hero"><div><span class="eyebrow">MỖI NGÀY MỘT CHÚT TIẾN BỘ</span><h2>Ôn chắc từng câu.<br>Tự tin bước vào phòng thi.</h2><p>Chọn luyện tập để hiểu từng đáp án, hoặc thử sức với một bài thi EOS hoàn chỉnh.</p></div><div data-vn-art aria-hidden="true"></div><div class="hero-art"><div class="paper"><div class="paper-check">✓</div><div class="paper-line"></div><div class="paper-line" style="width:75%"></div><div class="paper-line" style="width:90%"></div></div></div></div>`;
+    // Index each record once per library view, even for a large history.
+    const attempts=new Map(),savedById=new Map(sessions.map(row=>[row.id,row]));
+    for(const row of history){
+      if(!attempts.has(row.examId))attempts.set(row.examId,[]);
+      attempts.get(row.examId).push(row);
+    }
+    const info=new Map(list.map(e=>{
+      const rows=['practice','practice-v2','eos'].map(key=>savedById.get(e.id+':'+key)).filter(Boolean);
+      return [e,examStudyInfo(e,attempts.get(e.id)||[],rows)];
+    }));
+    const searchKeys=new Map(list.map(e=>[e,normalizeQuery([e.title,e.subject,e.year].join(' '))]));
+    const byId=new Map(list.map(e=>[String(e.id),e]));
+    let recent=null;
+    for(const exam of list)for(const saved of info.get(exam).active){
+      if(!recent||(saved.updatedAt||0)>(recent.saved.updatedAt||0))recent={exam,saved};
+    }
+    const resume=recent?`<button id="resumeRecent" class="resume-recent">
+      <span class="resume-icon">${icon('history')}</span>
+      <span><small>Đang làm · ${modeLabel(recent.saved.mode)} · ${Object.keys(recent.saved.answers||{}).length}/${recent.exam.questions.length} câu</small>
+      <strong>${esc(recent.exam.title)}</strong></span><b>Tiếp tục ${icon('arrow')}</b>
+    </button>`:'';
+    const heading=`<div class="page-heading library-title"><div>${subject?'<button class="back" id="backSubjects">'+icon('back')+'Tất cả môn học</button>':'<span class="eyebrow">THƯ VIỆN CÁ NHÂN</span>'}<h1>${subject?esc(subject):'Hôm nay học gì?'}</h1><p>${subject?'Các bộ đề được sắp xếp theo năm. Chọn đề và bắt đầu theo cách của bạn.':'Ghim môn thường học để mở nhanh.'}</p></div><div class="home-actions"><button class="primary btn-icon" id="addExams">${icon('plus')}Thêm đề</button></div></div>`;
+    const completed=list.filter(e=>info.get(e).status==='done').length;
+    const hero=subject?'':`<div data-vn-rim class="hero library-hero"><div>
+      <span class="eyebrow">TIẾN ĐỘ ÔN TẬP</span>
+      <h2>${list.length?completed+' / '+list.length+' đề đã hoàn thành':'Bắt đầu với đề đầu tiên'}</h2>
+      ${list.length?`<progress aria-label="Số đề hoàn thành" max="${list.length}" value="${completed}"></progress>`:''}
+      <p>${list.length?(recent?'Bạn có thể tiếp tục lượt học gần nhất.':completed===list.length?'Bạn đã hoàn thành tất cả các đề.':'Chọn một môn để bắt đầu ôn tập.'):'Chọn Thêm đề để nhập tệp ZIP hoặc thư mục đề.'}</p>
+      </div><div data-vn-art aria-hidden="true"></div><div class="hero-art"><div class="paper"><div class="paper-check">✓</div><div class="paper-line"></div><div class="paper-line" style="width:75%"></div><div class="paper-line" style="width:90%"></div></div></div></div>`;
     const starredCount=list.filter(e=>!e.isRandom).reduce((n,e)=>n+starredCountOf(e),0);
-    const starredHtml=`<button type="button" class="starred-library-card" id="openStarExam"><span class="starred-library-icon">${icon('star')}</span><span><strong>Đề được đánh dấu sao</strong><small>${starredCount} câu đã lưu${subject?' trong '+esc(subject):' trong thư viện'} · Học thuộc, luyện tập hoặc thi thử EOS</small></span>${icon('arrow')}</button>`;
+    const starredHtml=`<button type="button" class="starred-library-card" id="openStarExam"><span class="starred-library-icon">${icon('star')}</span><span><strong>Đề được đánh dấu sao</strong><small>${starredCount} câu${subject?' trong '+esc(subject):' trong thư viện'}</small></span>${icon('arrow')}</button>`;
     const statusSelect=subject?'<select id="libraryStatus" aria-label="Lọc trạng thái học"><option value="all">Tất cả trạng thái</option><option value="new">Chưa học</option><option value="progress">Đang làm dở</option><option value="done">Đã học</option></select>':'';
-    app.innerHTML=shell(heading+hero+statsHtml(list)+(subject&&!embedded?'<button class="primary sr-random" id="randomExam">Tạo đề ngẫu nhiên · 60 câu</button>':'')+starredHtml+`<div class="toolbar"><h3 style="font-size:15px;margin:0">${subject?'Danh sách đề thi':'Môn học của bạn'}</h3><div class="row"><div class="search-wrap">${icon('search')}<input id="search" placeholder="Tìm môn, tên đề, năm…" value="${esc(search)}" aria-label="Tìm môn hoặc đề"></div>${statusSelect}<button id="rescan" class="btn-icon small">${icon('refresh')}Quét lại</button></div></div>`+'<div id="libraryResults"></div>');
+    app.innerHTML=shell(heading+hero+resume+statsHtml(list,info)+(subject&&!embedded?'<button class="primary sr-random" id="randomExam">Tạo đề ngẫu nhiên · 60 câu</button>':'')+starredHtml+`<div class="toolbar"><h3 style="font-size:15px;margin:0">${subject?'Danh sách đề thi':'Môn học của bạn'}</h3><div class="row"><div class="search-wrap">${icon('search')}<input type="search" id="search" placeholder="Tìm môn, đề, năm…" value="${esc(search)}" aria-label="Tìm môn hoặc đề"></div>${statusSelect}<button id="rescan" class="btn-icon small">${icon('refresh')}Quét lại</button></div></div>`+'<div id="libraryResults"></div>');
+    bind('resumeRecent',()=>{
+      const {exam,saved}=recent;
+      showExam(exam.id);
+      const mode=saved.id===exam.id+':eos'?'eos':'practice';
+      startSession(exam,mode,false,null,saved.id===exam.id+':practice-v2').catch(()=>notify('Chưa mở được đề. Hãy thử lại.'));
+    });
     bindShell();bind('randomExam',randomPicker);bind('backSubjects',()=>{subject=null;search='';libraryStatus='all';renderLibrary();});bind('openStarExam',()=>showStarExam(subject));bind('openStudiedStat',()=>{studiedFilter={status:'studied',subject:subject||'',search:''};subject=null;renderStudied();});
     if($('libraryStatus')){$('libraryStatus').value=libraryStatus;$('libraryStatus').onchange=e=>{libraryStatus=e.target.value;updateResults();};}
     $('search').oninput=e=>{search=e.target.value;updateResults();};
     updateResults();
     function updateResults(){
 
-      const term=search.toLocaleLowerCase();
-      const filtered=list.filter(e=>(!search||(e.title+' '+e.subject+' '+e.year).toLocaleLowerCase().includes(term))&&(!subject||libraryStatus==='all'||examStudyInfo(e).status===libraryStatus));
+      const term=normalizeQuery(search);
+      const filtered=list.filter(e=>searchKeys.get(e).includes(term)&&(!subject||libraryStatus==='all'||info.get(e).status===libraryStatus));
       let body='';
-      if(subject){for(const [year,items] of C.groups(filtered))body+=`<section><div class="year-heading"><h2>${esc(year)}</h2><span class="badge">${items.length} bộ đề</span><span class="line"></span></div><div class="cards">${items.sort((a,b)=>a.title.localeCompare(b.title,'vi')).map(examCard).join('')}</div></section>`;}
+      if(subject){for(const [year,items] of C.groups(filtered))body+=`<section><div class="year-heading"><h2>${esc(year)}</h2><span class="badge">${items.length} bộ đề</span><span class="line"></span></div><div class="cards">${items.sort((a,b)=>a.title.localeCompare(b.title,'vi')).map(e=>examCard(e,info.get(e))).join('')}</div></section>`;}
       else{const groups=new Map();
         for(const e of filtered){
           if(!groups.has(e.subject))groups.set(e.subject,[]);
           groups.get(e.subject).push(e);
         }
-        const subjects=[...groups.keys()].sort();body=`<div class="cards">${subjects.map(code=>{const group=groups.get(code),years=group.map(e=>e.year).filter(Boolean),statuses=group.map(e=>examStudyInfo(e).status),doneCount=statuses.filter(x=>x==='done').length,progCount=statuses.filter(x=>x==='progress').length;return `<button data-vn-rim class="subject-card" data-subject="${esc(code)}"><span class="subject-code">${icon('book')}</span><h3>${esc(code)}</h3><p>${group.length} bộ đề · ${group.reduce((n,e)=>n+e.questions.length,0)} câu hỏi<br><span class="subject-progress">Đã học ${doneCount}/${group.length} đề${progCount?' · '+progCount+' đang làm':''}</span></p><span class="card-foot"><span>${years.length?Math.min(...years)+(Math.min(...years)!==Math.max(...years)?' — '+Math.max(...years):''):'Chưa rõ năm'}</span>${icon('arrow')}</span></button>`;}).join('')}</div>`;}
+        const subjects=[...groups.keys()].sort((a,b)=>Number(pinned.has(b))-Number(pinned.has(a))||a.localeCompare(b,'vi',{numeric:true}));
+        body='<div class="cards">'+subjects.map(code=>subjectTile(code,groups.get(code),info)).join('')+'</div>';
+      }
       if(!filtered.length)body=`<div class="empty">${icon('folder')}<h3>${exams.length?'Chưa có đề phù hợp':'Thư viện đang chờ bộ đề đầu tiên'}</h3><p>${exams.length?(subject&&libraryStatus!=='all'?'Không có đề nào ở trạng thái đã chọn. Thử đổi bộ lọc trạng thái.':'Thử tìm tên môn hoặc tên đề khác.'):'Chọn một thư mục đề, hoặc thư mục cha chứa nhiều môn. Trang sẽ quét manifest và nhập cả hai chế độ học.'}</p>${exams.length?'':'<button class="primary" id="emptyAdd">'+icon('plus')+' Thêm thư mục đề</button>'}</div>`;
       const panel=$('libraryResults');
-      panel.innerHTML=body;
+      panel.innerHTML=(term||libraryStatus!=='all'?`<div class="library-summary"><span role="status">${filtered.length} bộ đề phù hợp</span><button id="resetLibrary">Xóa bộ lọc</button></div>`:'')+body;
+      bind('resetLibrary',()=>{
+        search=$('search').value='';
+        libraryStatus='all';
+        if($('libraryStatus'))$('libraryStatus').value='all';
+        updateResults();
+        $('search').focus();
+      });
+      panel.querySelectorAll('[data-pin]').forEach(btn=>btn.onclick=()=>{
+        const name=btn.dataset.pin;
+        if(pinned.has(name))pinned.delete(name);else pinned.add(name);
+        try{localStorage.setItem(pinKey,JSON.stringify([...pinned]))}
+        catch{notify('Chỉ ghim được trong lần mở này.')}
+        updateResults();
+        [...panel.querySelectorAll('[data-pin]')].find(b=>b.dataset.pin===name)?.focus({preventScroll:true});
+      });
       bind('emptyAdd',showImport);
       panel.querySelectorAll('[data-subject]').forEach(b=>b.onclick=()=>{subject=b.dataset.subject;search='';libraryStatus='all';renderLibrary();});
       panel.querySelectorAll('[data-exam]').forEach(b=>b.onclick=()=>showExam(b.dataset.exam));
-      panel.querySelectorAll('img[data-preview]').forEach(img=>{const exam=exams.find(e=>e.id===img.dataset.preview);mountImage(img,exam,exam.questions[0].image,token,exam.questions[0]);});
+      panel.querySelectorAll('img[data-preview]').forEach(img=>{const exam=byId.get(img.dataset.preview);if(exam?.questions[0])mountImage(img,exam,exam.questions[0].image,token,exam.questions[0]);});
     }
   }
-  function examCard(e){const info=examStudyInfo(e),statusBadge=info.status==='done'?`<span class="badge done">✓ Đã học (${info.attempts.length} lượt)</span>`:info.status==='progress'?'<span class="badge progress">Đang làm dở</span>':'<span class="badge fresh">Chưa học</span>';const modeBadge=info.modes.length?`<span class="badge">${info.modes.map(modeLabel).join(' + ')}</span>`:'<span class="badge good">Luyện tập + EOS</span>';const summaryText=info.status==='done'?'Lần gần nhất: '+(info.last.score===null?'Chưa chấm':info.last.score+'/10')+' ('+modeLabel(info.last.mode)+')'+(info.last.createdAt?' · '+new Date(info.last.createdAt).toLocaleDateString('vi-VN'):'')+(info.active.length?' · Đang làm tiếp':''):info.status==='progress'?'Đang làm dở: '+info.active.map(s=>modeLabel(s.mode)+' '+Object.keys(s.answers||{}).length+'/'+e.questions.length+' câu').join(' · '):'Chưa có lượt học nào';const btnText=info.status==='progress'?'Tiếp tục học':info.status==='done'?'Xem / học lại':'Mở bộ đề';return `<article data-vn-rim class="exam-card ${info.status==='done'?'studied':info.status==='progress'?'in-progress':''}"><div class="thumb">${e.remote?'<span class="badge good">Trực tuyến</span>':'<img data-preview="'+esc(e.id)+'" alt="Xem trước Q1" loading="lazy">'}<span class="badge">${e.questions.length} câu</span></div><div class="exam-body"><div class="row">${statusBadge}${modeBadge}${e.unknown?'<span class="badge warning">'+e.unknown+' câu chưa rõ</span>':''}</div><h3>${esc(e.title)}</h3><p>${e.missing?'Thiếu '+e.missing+' ảnh · ':''}${summaryText}</p><div class="exam-actions"><button class="primary" data-exam="${esc(e.id)}">${btnText} ${icon('arrow')}</button></div></div></article>`;}
+  function examCard(e,info=examStudyInfo(e)){const statusBadge=info.status==='done'?`<span class="badge done">✓ Đã học (${info.attempts.length} lượt)</span>`:info.status==='progress'?'<span class="badge progress">Đang làm dở</span>':'<span class="badge fresh">Chưa học</span>';const modeBadge=info.modes.length?`<span class="badge">${info.modes.map(modeLabel).join(' + ')}</span>`:'<span class="badge good">Luyện tập + EOS</span>';const summaryText=info.status==='done'?'Lần gần nhất: '+(info.last.score===null?'Chưa chấm':info.last.score+'/10')+' ('+modeLabel(info.last.mode)+')'+(info.last.createdAt?' · '+new Date(info.last.createdAt).toLocaleDateString('vi-VN'):'')+(info.active.length?' · Đang làm tiếp':''):info.status==='progress'?'Đang làm dở: '+info.active.map(s=>modeLabel(s.mode)+' '+Object.keys(s.answers||{}).length+'/'+e.questions.length+' câu').join(' · '):'Chưa có lượt học nào';const btnText=info.status==='progress'?'Tiếp tục học':info.status==='done'?'Xem / học lại':'Mở bộ đề';return `<article data-vn-rim class="exam-card ${info.status==='done'?'studied':info.status==='progress'?'in-progress':''}"><div class="thumb">${e.remote?'<span class="badge good">Trực tuyến</span>':'<img data-preview="'+esc(e.id)+'" alt="Xem trước Q1" loading="lazy">'}<span class="badge">${e.questions.length} câu</span></div><div class="exam-body"><div class="row">${statusBadge}${modeBadge}${e.unknown?'<span class="badge warning">'+e.unknown+' câu chưa rõ</span>':''}</div><h3>${esc(e.title)}</h3><p>${e.missing?'Thiếu '+e.missing+' ảnh · ':''}${summaryText}</p><div class="exam-actions"><button class="primary" data-exam="${esc(e.id)}">${btnText} ${icon('arrow')}</button></div></div></article>`;}
   function showImport(){if(importing)return;if(window.AndroidStudy){window.androidPick();return;}openModal(`<span class="eyebrow">THÊM VÀO THƯ VIỆN</span><h2>Đưa bộ đề của bạn vào đây.</h2><p>Chọn một đề hoặc thư mục cha chứa nhiều đề / nhiều môn. Trang tự tìm manifest, bỏ qua đề trùng và cập nhật đề đã thay đổi.</p><div class="file-note">Cần giữ nguyên thư mục <strong>originals/</strong> và <strong>manifest.json</strong>. Hỗ trợ cả <strong>quiz_data.json</strong> của tool cũ.</div><div class="stack" style="margin-top:24px"><button id="pickRoot" class="primary btn-icon">${icon('folder')}Chọn thư mục và quét</button><button id="pickFallback" class="btn-icon">${icon('plus')}Chọn bằng hộp chọn thư mục</button></div><p class="small" style="margin-top:15px">Mọi ảnh được sao chép vào bộ nhớ trình duyệt. Nhập xong có thể đóng thư mục gốc.</p><div class="modal-actions"><button id="closeImport">Đóng</button></div>`);bind('pickRoot',pickRoot);bind('pickFallback',()=>{$('folderInput').click();});bind('closeImport',closeModal);}
   async function collect(handle,prefix='',result=[]){for await(const entry of handle.values()){if(entry.kind==='directory'){if(!['.git','node_modules','.venv'].includes(entry.name))await collect(entry,prefix+entry.name+'/',result);}else result.push({path:C.norm(prefix+entry.name),file:await entry.getFile()});}return result;}
   async function pickRoot(){if(!window.showDirectoryPicker){$('folderInput').click();return;}try{const handle=await showDirectoryPicker({mode:'read'});rememberedRoot=handle;try{await put('handles',{id:'root',handle});}catch{}await importFiles(await collect(handle,handle.name+'/'));}catch(e){if(e.name!=='AbortError')notify(e.message);}}
@@ -1170,9 +1272,11 @@
     if(embedded){exams=[embedded.exam];try{stars=new Map(JSON.parse(localStorage.getItem('studyroom-portable-stars:'+embedded.exam.id)||'[]').map(x=>[x.id,x]));}catch{}settings.name=localStorage.getItem('studyroom-portable-name')||'';const savedSound=localStorage.getItem('studyroom-portable-sound');if(savedSound!==null)settings.sound=savedSound==='1';const savedAuto=localStorage.getItem('studyroom-portable-autonext');if(savedAuto!==null)settings.autoNext=savedAuto==='1';const label=embedded.mode==='eos'?'Thi thử EOS':'Luyện tập';openModal(`<h2>${esc(embedded.exam.title)}</h2><p>${label} · ${embedded.exam.questions.length} câu. File này chạy độc lập offline.</p><label class="form-field">Tên / nickname<input id="portableName" maxlength="60" placeholder="Tên của bạn" value="${esc(settings.name)}"></label><div class="modal-actions"><button id="startPortable" class="primary">Bắt đầu ${label}</button></div>`);bind('startPortable',()=>{settings.name=$('portableName').value.trim();try{localStorage.setItem('studyroom-portable-name',settings.name);}catch{}startSession(embedded.exam,embedded.mode,true);});app.innerHTML='<div class="loading">Bộ đề đã sẵn sàng. Bấm Bắt đầu để làm bài.</div>';}
     else{
       await initStorage();
-      await loadHints();
-      if(!embedded && window.AndroidStudy)try{await loadCatalog();}catch{notify('Chưa tải được danh sách đề trực tuyến.');}
-      try{await startCloud();}catch{notify('Chưa kết nối được Firebase. Bạn vẫn có thể học trên máy.');}
+      await Promise.all([
+        loadHints(),
+        window.AndroidStudy&&loadCatalog().catch(()=>notify('Chưa tải được danh sách đề trực tuyến.')),
+        startCloud().catch(()=>notify('Chưa kết nối được Firebase. Bạn vẫn có thể học trên máy.'))
+      ]);
       syncResults().catch(()=>{});
       syncNotes().catch(()=>{});window.addEventListener('online',()=>syncNotes().catch(()=>{}));window.addEventListener('online',()=>syncResults().catch(()=>{}));
       renderLibrary();
