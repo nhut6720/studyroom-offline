@@ -479,13 +479,19 @@ function mount(root,key='vn.theme'){
     }
     pick.value=value;
   }
+  const visibilityObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+  for(const entry of entries)entry.target.classList.toggle('vn-away',!entry.isIntersecting);
+}):null;
   function reset(){
+    visibilityObserver?.disconnect();
     delete root.dataset.vnScene;delete root.dataset.rim;delete root.dataset.vnWinter;
     for(const prop of ['--vn-light','--vn-dark','--rim-color','--rim-art'])root.style.removeProperty(prop);
     slots().forEach(el=>el.replaceChildren());
     root.querySelectorAll('[data-vn-label]').forEach(el=>el.textContent='');
   }
   function refresh(){
+    root.classList.toggle("vn-paused",document.hidden);
+    if(document.hidden)return;
     const now=new Date(),live=value==='auto'?calendarScenes(now):null;
     const choice=value==='auto'?live[Math.floor(+now/15000)%live.length]:choices.find(c=>c[1]===value);
     if(last===choice?.[1])return;
@@ -505,7 +511,7 @@ function mount(root,key='vn.theme'){
   function sync(){
     if(!svg)return;
     root.querySelectorAll('[data-vn-label]').forEach(el=>{if(el.textContent!==last)el.textContent=last});
-    slots().forEach(el=>{if(!el.childElementCount && !el.closest('dialog:not([open])')){el.innerHTML=svg.replaceAll('drift','vn-drift-'+(++serial));enableSceneArt(el,choices.find(c=>c[1]===last))}});
+    slots().forEach(el=>{if(!el.childElementCount && !el.closest('dialog:not([open])')){el.innerHTML=svg.replaceAll('drift','vn-drift-'+(++serial));visibilityObserver?.observe(el);enableSceneArt(el,choices.find(c=>c[1]===last))}});
   }
   function change(){
     value=pick.value;
@@ -514,9 +520,9 @@ function mount(root,key='vn.theme'){
   }
   pick?.addEventListener('change',change);
   refresh();
-  const timer=setInterval(refresh,15000);
+  const timer=setInterval(()=>{if(!document.hidden&&value==="auto")refresh()},15000);
   document.addEventListener('visibilitychange',refresh);
-  const dispose=()=>{clearInterval(timer);document.removeEventListener('visibilitychange',refresh);pick?.removeEventListener('change',change);reset()};
+  const dispose=()=>{clearInterval(timer);root.classList.remove("vn-paused");document.removeEventListener('visibilitychange',refresh);pick?.removeEventListener('change',change);reset()};
   dispose.sync=sync;return dispose;
 }
 window.VietThemes={mount,choices,calendarScenes};

@@ -100,7 +100,7 @@
     if(!name||motion.matches)return;
     const pair=motifs[name]||['✦','✧'];
     const snow=document.body.hasAttribute('data-vn-winter');
-    const count=compact.matches?(snow?50:24):(snow?108:54);
+    const count=compact.matches?(snow?20:12):(snow?42:26);
     const fragment=document.createDocumentFragment();
     for(let i=0;i<count;i++){
       const item=document.createElement('i');
@@ -109,7 +109,7 @@
       item.className=symbol?'motif':'grain';
       if(symbol)item.textContent=pair[i%2];
       const duration=12+(i*7)%13;
-      item.style.cssText='left:'+((i*61.803+4)%100)+'%;font-size:'+size+'px;animation-duration:'+duration+'s;animation-delay:-'+((i*7.23+3)%duration)+'s;opacity:'+(symbol ? .65:.32+i%5*.09);
+      item.style.cssText='left:'+((i*61.803+4)%100)+'%;font-size:'+size+'px;animation-duration:'+duration+'s;animation-delay:-'+((i*7.23+3)%duration)+'s;opacity:'+(symbol ? .46:.22+i%5*.07);
       fragment.append(item);
     }
     sky.dataset.theme=name;
